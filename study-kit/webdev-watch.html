@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en" data-subject="webdev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Development Apple Watch cards</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #101616;
+  --chip: #172222;
+  --edge: #9cc9bd;
+  --frame: #8ecbb5;
+  --card: #102c29;
+  --accent: #baf5df;
+  --body: #f2fff8;
+  --code: #091e1c;
+  --soft: #c2d4cf;
+}
+:root[data-subject="webdev"] {
+  --page: #101721;
+  --chip: #192637;
+  --edge: #a0c9ed;
+  --frame: #8ebde7;
+  --card: #112b41;
+  --accent: #c4e7ff;
+  --body: #f3faff;
+  --code: #0a1e30;
+  --soft: #c3d6e9;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-padding-top: .5rem }
+body {
+  margin: 0;
+  padding: 1rem;
+  color: var(--body);
+  background: var(--page);
+  font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+main { width: min(100%, 58rem); margin: 0 auto }
+header { margin-block: 1.5rem 2rem }
+h1 { margin: .35rem 0 .45rem; font: 700 clamp(2rem, 7vw, 3.5rem)/1.05 system-ui; letter-spacing: -.05em }
+p { margin-top: 0 }
+a { color: var(--accent); text-underline-offset: .2em }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+small, .hint { color: var(--soft) }
+.hint { max-width: 58ch; margin-bottom: .85rem }
+.index { max-width: 42rem; padding: .6rem .85rem; border: 1px solid var(--frame); border-radius: .6rem }
+.index summary { cursor: pointer; font-weight: 650 }
+.index ol { columns: 2; margin: .7rem 0 0; padding-left: 1.7rem }
+.index li { break-inside: avoid; margin-bottom: .35rem }
+.card-page {
+  max-width: 368px;
+  margin: 0 auto 2.25rem;
+  break-inside: avoid;
+}
+.capture {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: auto;
+  aspect-ratio: 368 / 448;
+  width: 100%;
+  color: var(--body);
+  background: var(--card);
+  outline: 1px solid var(--edge);
+}
+.capture::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 3.8cqw;
+  border: max(1px, .38cqw) solid var(--frame);
+  border-radius: 13cqw;
+  z-index: 1;
+}
+.card-content {
+  position: absolute;
+  inset: 9cqw 8.5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3cqw;
+}
+.capture h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 8.7cqw;
+  line-height: 1.03;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.recall {
+  padding: 0 0 0 4.8cqw;
+  margin: 0;
+  font-size: 6.3cqw;
+  font-weight: 620;
+  line-height: 1.16;
+}
+.recall li+li { margin-top: .75cqw }
+.recall li::marker { color: var(--accent) }
+.capture pre {
+  margin: 0;
+  padding: 2.4cqw 2.3cqw;
+  border-left: .65cqw solid var(--frame);
+  border-radius: .9cqw;
+  background: var(--code);
+  color: var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 5.35cqw/1.18 ui-monospace, Consolas, "Courier New", monospace;
+}
+.capture code { font: inherit }
+.example-note {
+  margin: 0;
+  color: var(--soft);
+  font-size: 4.9cqw;
+  line-height: 1.22;
+}
+.study-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 5.8cqw;
+  line-height: 1.19;
+}
+.study-table th, .study-table td {
+  padding: 1.8cqw 1.4cqw;
+  border-bottom: 1px solid #5c7c96;
+  text-align: left;
+  vertical-align: top;
+}
+.study-table th { background: var(--code); color: var(--accent) }
+.study-table th:first-child { min-width: 17cqw }
+.study-table.compare { table-layout: fixed }
+.card-meta {
+  margin-top: .65rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .45rem;
+  line-height: 1.3;
+  align-items: start;
+}
+.card-meta p { margin: 0 }
+.card-meta nav { display: flex; gap: .65rem; font-size: .83rem }
+@media (max-width: 430px) {
+  .index ol { columns: 1 }
+}
+@page { size: 368px 448px; margin: 0 }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  body { margin: 0; padding: 0 }
+  main { max-width: none }
+  header, .card-meta { display: none }
+  .card-page { margin: 0; width: 368px; break-after: page }
+  .card-page:last-child { break-after: auto }
+  .capture { height: 448px; outline: none }
+}
+</style>
+</head>
+<body>
+<main id="top">
+<header><a href="webdev-reviewer.html">Back to reviewer</a><h1>Web Development Apple Watch cards</h1><p class="hint">Screenshot each bordered card for your Apple Watch photo album.</p><details class="index"><summary>Jump to a card (40)</summary><ol><li><a href="#card-01">Frontend roles</a></li>
+<li><a href="#card-02">HTML structure</a></li>
+<li><a href="#card-03">Headings and lists</a></li>
+<li><a href="#card-04">Groups and links</a></li>
+<li><a href="#card-05">CSS box model</a></li>
+<li><a href="#card-06">Where CSS goes</a></li>
+<li><a href="#card-07">Flexbox axes</a></li>
+<li><a href="#card-08">Flexbox wrapping</a></li>
+<li><a href="#card-09">Text inputs</a></li>
+<li><a href="#card-10">Choice inputs</a></li>
+<li><a href="#card-11">JS and scope</a></li>
+<li><a href="#card-12">JS data types</a></li>
+<li><a href="#card-13">Operators &amp; if</a></li>
+<li><a href="#card-14">Loop control</a></li>
+<li><a href="#card-15">Functions</a></li>
+<li><a href="#card-16">DOM and click events</a></li>
+<li><a href="#card-17">Backend and engine</a></li>
+<li><a href="#card-18">Raw SQL in a session</a></li>
+<li><a href="#card-19">SQLModel ORM</a></li>
+<li><a href="#card-20">Session: create &amp; read</a></li>
+<li><a href="#card-21">Session: update &amp; delete</a></li>
+<li><a href="#card-22">Keys and joins</a></li>
+<li><a href="#card-23">Backend files</a></li>
+<li><a href="#card-24">Client, API, server</a></li>
+<li><a href="#card-25">API styles</a></li>
+<li><a href="#card-26">REST statelessness</a></li>
+<li><a href="#card-27">GET vs. POST</a></li>
+<li><a href="#card-28">PUT, PATCH, DELETE</a></li>
+<li><a href="#card-29">HTTP request parts</a></li>
+<li><a href="#card-30">HTTP request headers</a></li>
+<li><a href="#card-31">HTTP response &amp; success</a></li>
+<li><a href="#card-32">HTTP error codes</a></li>
+<li><a href="#card-33">FastAPI startup</a></li>
+<li><a href="#card-34">FastAPI: path vs. body</a></li>
+<li><a href="#card-35">APIRouter</a></li>
+<li><a href="#card-36">Encryption vs. hashing</a></li>
+<li><a href="#card-37">Password verification</a></li>
+<li><a href="#card-38">DDoS &amp; rate limits</a></li>
+<li><a href="#card-39">Axios request handling</a></li>
+<li><a href="#card-40">CORS in the browser</a></li></ol></details></header>
+<article class="card-page" id="card-01" aria-labelledby="card-01-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-01-title">Frontend roles</h2>
+<ul class="recall"><li>HTML structures the UI.</li><li>CSS styles it.</li><li>JavaScript handles actions.</li></ul>
+<pre><code>&lt;button id=&quot;save&quot;&gt;Save&lt;/button&gt;
+#save { color: green; }
+const save = document
+  .getElementById(&#x27;save&#x27;);
+save.onclick = () =&gt; alert(&#x27;OK&#x27;);</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>01 / 40 · webdev1.pptx · Slides 2–3 • inputs and js.pptx · Slides 8–9, 27–29</small></p><nav aria-label="Card 1 navigation"><a href="#card-02">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-02" aria-labelledby="card-02-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-02-title">HTML structure</h2>
+<ul class="recall"><li>HTML organizes content</li><li>head: title, metadata</li><li>body: visible content</li></ul>
+<pre><code>&lt;!doctype html&gt;
+&lt;head&gt;&lt;title&gt;Notes&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Notes&lt;/h1&gt;&lt;/body&gt;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>02 / 40 · webdev1.pptx · Slides 1–5</small></p><nav aria-label="Card 2 navigation"><a href="#card-01">Previous</a><a href="#card-03">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-03" aria-labelledby="card-03-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-03-title">Headings and lists</h2>
+<ul class="recall"><li>h1–h6: heading levels</li><li>ol: order matters</li><li>ul: bullets; li: each item</li></ul>
+<pre><code>&lt;h2&gt;Steps&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;First&lt;/li&gt;&lt;/ol&gt;
+&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>03 / 40 · webdev1.pptx · Slides 6–8</small></p><nav aria-label="Card 3 navigation"><a href="#card-02">Previous</a><a href="#card-04">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-04" aria-labelledby="card-04-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-04-title">Groups and links</h2>
+<ul class="recall"><li>div groups elements</li><li>href: link destination</li><li>#section matches an id</li></ul>
+<pre><code>&lt;a href=&quot;#notes&quot;&gt;Notes&lt;/a&gt;
+&lt;div id=&quot;notes&quot;&gt;Review&lt;/div&gt;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>04 / 40 · webdev2.pptx · Slides 1–3</small></p><nav aria-label="Card 4 navigation"><a href="#card-03">Previous</a><a href="#card-05">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-05" aria-labelledby="card-05-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-05-title">CSS box model</h2>
+<ul class="recall"><li>Every element has its own box.</li><li>Inside → outside: content, padding, border, margin.</li></ul>
+<pre><code>.message {
+  width: 160px;
+  padding: 8px;
+  border: 1px solid;
+  margin: 12px;
+}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>05 / 40 · webdev2.pptx · Slides 4–5</small></p><nav aria-label="Card 5 navigation"><a href="#card-04">Previous</a><a href="#card-06">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-06" aria-labelledby="card-06-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-06-title">Where CSS goes</h2>
+<ul class="recall"><li>Inline: style attribute</li><li>Internal: &lt;style&gt; block</li><li>External: link a CSS file</li></ul>
+<pre><code>&lt;p style=&quot;color:red&quot;&gt;Hi&lt;/p&gt;
+&lt;style&gt;p{color:red}&lt;/style&gt;
+&lt;link rel=&quot;stylesheet&quot;
+      href=&quot;styles.css&quot;&gt;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>06 / 40 · webdev3.pptx · Slides 1–3</small></p><nav aria-label="Card 6 navigation"><a href="#card-05">Previous</a><a href="#card-07">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-07" aria-labelledby="card-07-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-07-title">Flexbox axes</h2>
+<ul class="recall"><li>display: flex on parent</li><li>justify-content: main</li><li>align-items: cross</li></ul>
+<pre><code>display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>07 / 40 · webdev3.pptx · Slides 4–6</small></p><nav aria-label="Card 7 navigation"><a href="#card-06">Previous</a><a href="#card-08">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-08" aria-labelledby="card-08-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-08-title">Flexbox wrapping</h2>
+<ul class="recall"><li>nowrap: one line</li><li>wrap: more lines</li><li>wrap-reverse: reverse stack</li></ul>
+<pre><code>.cards {
+  display: flex;
+  flex-wrap: wrap;
+}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>08 / 40 · webdev3.pptx · Slides 5–6</small></p><nav aria-label="Card 8 navigation"><a href="#card-07">Previous</a><a href="#card-09">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-09" aria-labelledby="card-09-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-09-title">Text inputs</h2>
+<ul class="recall"><li>text: general input</li><li>email: address format</li><li>password: masked display</li></ul>
+<pre><code>&lt;input type=&quot;text&quot;&gt;
+&lt;input type=&quot;email&quot;&gt;
+&lt;input type=&quot;password&quot;&gt;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>09 / 40 · inputs and js.pptx · Slides 1–2</small></p><nav aria-label="Card 9 navigation"><a href="#card-08">Previous</a><a href="#card-10">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-10" aria-labelledby="card-10-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-10-title">Choice inputs</h2>
+<ul class="recall"><li>Radio: one per group</li><li>Checkbox: independent</li><li>select: list; date: date</li></ul>
+<pre><code>&lt;input type=&quot;radio&quot; name=&quot;s&quot;&gt;
+&lt;input type=&quot;checkbox&quot;&gt;
+&lt;input type=&quot;date&quot;&gt;
+&lt;select&gt;&lt;option&gt;A&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>10 / 40 · inputs and js.pptx · Slides 3–7</small></p><nav aria-label="Card 10 navigation"><a href="#card-09">Previous</a><a href="#card-11">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-11" aria-labelledby="card-11-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-11-title">JS and scope</h2>
+<ul class="recall"><li>JS adds interactivity</li><li>let can be reassigned</li><li>const binding stays fixed</li><li>Both have block scope</li></ul>
+<pre><code>let count = 0;
+const step = 1;
+if (true) { count += step; }
+console.log(count);</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>11 / 40 · inputs and js.pptx · Slides 8–12</small></p><nav aria-label="Card 11 navigation"><a href="#card-10">Previous</a><a href="#card-12">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-12" aria-labelledby="card-12-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-12-title">JS data types</h2>
+<ul class="recall"><li>String, Number, BigInt</li><li>Boolean, Null, Undefined</li><li>Symbol, Object</li></ul>
+<pre><code>&#39;Ana&#39;   5    5n    true
+undefined    null
+Symbol()     { name: &#39;Ana&#39; }</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>12 / 40 · inputs and js.pptx · Slides 13–15</small></p><nav aria-label="Card 12 navigation"><a href="#card-11">Previous</a><a href="#card-13">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-13" aria-labelledby="card-13-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-13-title">Operators &amp; if</h2>
+<ul class="recall"><li>= assigns a value</li><li>== may coerce types</li><li>=== checks type + value</li><li>if selects a branch</li></ul>
+<pre><code>5 == &#39;5&#39;   // true
+5 === &#39;5&#39;  // false
+if (score &gt;= 5) pass();
+else retry();</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>13 / 40 · inputs and js.pptx · Slides 16–20</small></p><nav aria-label="Card 13 navigation"><a href="#card-12">Previous</a><a href="#card-14">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-14" aria-labelledby="card-14-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-14-title">Loop control</h2>
+<ul class="recall"><li>for: init, check, update</li><li>while: check condition</li><li>break exits the loop</li><li>continue skips a turn</li></ul>
+<pre><code>for (let i = 0; i &lt; 5; i++) {
+  if (i === 1) continue;
+  if (i === 4) break;
+}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>14 / 40 · inputs and js.pptx · Slides 21–23</small></p><nav aria-label="Card 14 navigation"><a href="#card-13">Previous</a><a href="#card-15">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-15" aria-labelledby="card-15-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-15-title">Functions</h2>
+<ul class="recall"><li>Reusable instructions</li><li>Parameter: defined name</li><li>Argument: passed value</li><li>Arrow: (x) =&gt; x * 2</li></ul>
+<pre><code>function greet(name) {
+  return &#39;Hi &#39; + name;
+}
+const double = (x) =&gt; x * 2;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>15 / 40 · inputs and js.pptx · Slides 24–26</small></p><nav aria-label="Card 15 navigation"><a href="#card-14">Previous</a><a href="#card-16">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-16" aria-labelledby="card-16-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-16-title">DOM and click events</h2>
+<ul class="recall"><li>The DOM is the page’s object tree.</li><li>Select a button and change its text when clicked.</li></ul>
+<pre><code>const save = document
+  .getElementById(&#x27;save&#x27;);
+save.onclick = () =&gt; {
+  save.textContent = &#x27;Saved&#x27;;
+};</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>16 / 40 · inputs and js.pptx · Slides 27–29</small></p><nav aria-label="Card 16 navigation"><a href="#card-15">Previous</a><a href="#card-17">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-17" aria-labelledby="card-17-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-17-title">Backend and engine</h2>
+<ul class="recall"><li>The backend processes requests, checks access, and saves changes.</li><li>The engine manages database connections using a URL.</li></ul>
+<pre><code>url = &#x27;sqlite:///app.db&#x27;
+engine = create_engine(url)
+SQLModel.metadata.create_all(
+    engine)</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>17 / 40 · intro to backend.pptx · Slides 1–7</small></p><nav aria-label="Card 17 navigation"><a href="#card-16">Previous</a><a href="#card-18">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-18" aria-labelledby="card-18-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-18-title">Raw SQL in a session</h2>
+<ul class="recall"><li>Wrap a query with text().</li><li>Execute it through the session and read the results.</li></ul>
+<pre><code>query = &#x27;SELECT * FROM users&#x27;
+rows = session.exec(
+    text(query)
+).all()</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>18 / 40 · intro to backend.pptx · Slides 7</small></p><nav aria-label="Card 18 navigation"><a href="#card-17">Previous</a><a href="#card-19">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-19" aria-labelledby="card-19-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-19-title">SQLModel ORM</h2>
+<ul class="recall"><li>Class → table; object → row.</li><li>Fields → columns; Field can mark a primary key.</li><li>The ORM translates Python operations into SQL.</li></ul>
+<pre><code>class Employee(SQLModel,
+               table=True):
+    id: int = Field(
+        primary_key=True)
+    name: str</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>19 / 40 · intro to backend.pptx · Slides 8–9, 21</small></p><nav aria-label="Card 19 navigation"><a href="#card-18">Previous</a><a href="#card-20">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-20" aria-labelledby="card-20-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-20-title">Session: create &amp; read</h2>
+<ul class="recall"><li>A session uses the engine.</li><li>Create: add + commit.</li><li>Read: get by primary key or use select().</li></ul>
+<pre><code>with Session(engine) as s:
+    s.add(Employee(id=7,
+          name=&#x27;Ana&#x27;))
+    s.commit()
+    employee = s.get(Employee, 7)</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>20 / 40 · intro to backend.pptx · Slides 10–15</small></p><nav aria-label="Card 20 navigation"><a href="#card-19">Previous</a><a href="#card-21">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-21" aria-labelledby="card-21-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-21-title">Session: update &amp; delete</h2>
+<ul class="recall"><li>Update: change a field, then commit.</li><li>Delete: delete the object, then commit.</li></ul>
+<pre><code># Given a loaded employee
+employee.name = &#x27;Ava&#x27;
+s.commit()
+
+s.delete(employee)
+s.commit()</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>21 / 40 · intro to backend.pptx · Slides 14–15</small></p><nav aria-label="Card 21 navigation"><a href="#card-20">Previous</a><a href="#card-22">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-22" aria-labelledby="card-22-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-22-title">Keys and joins</h2>
+<ul class="recall"><li>Foreign key links tables</li><li>JOIN returns matches</li><li>WHERE filters results</li></ul>
+<pre><code>select(Employee, Department)
+.join(Department)
+.where(Department.name == &#39;IT&#39;)</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>22 / 40 · intro to backend.pptx · Slides 16–18</small></p><nav aria-label="Card 22 navigation"><a href="#card-21">Previous</a><a href="#card-23">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-23" aria-labelledby="card-23-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-23-title">Backend files</h2>
+<ul class="recall"><li>database.py: engine</li><li>models.py: tables</li><li>app.py: runs the app</li></ul>
+<pre><code>from database import engine
+from models import Employee
+# app.py coordinates app logic</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>23 / 40 · intro to backend.pptx · Slides 19–22</small></p><nav aria-label="Card 23 navigation"><a href="#card-22">Previous</a><a href="#card-24">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-24" aria-labelledby="card-24-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-24-title">Client, API, server</h2>
+<ul class="recall"><li>An API defines how software communicates.</li><li>Client sends a request; server returns a response.</li></ul>
+<pre><code>GET /employees/7
+
+200 OK
+{&quot;id&quot;: 7, &quot;name&quot;: &quot;Ana&quot;}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>24 / 40 · api.pptx · Slides 1–3, 6–7</small></p><nav aria-label="Card 24 navigation"><a href="#card-23">Previous</a><a href="#card-25">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-25" aria-labelledby="card-25-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-25-title">API styles</h2>
+<ul class="recall"><li>SOAP: XML messages</li><li>RPC: procedure call</li><li>WebSocket: two-way</li><li>REST: resources</li></ul>
+<pre><code>SOAP      → XML message
+RPC       → getWeather()
+WebSocket → two-way updates
+REST      → GET /weather</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>25 / 40 · api.pptx · Slides 4–5</small></p><nav aria-label="Card 25 navigation"><a href="#card-24">Previous</a><a href="#card-26">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-26" aria-labelledby="card-26-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-26-title">REST statelessness</h2>
+<ul class="recall"><li>Each request supplies its own context.</li><li>The server can store employee records. It processes each request on its own.</li></ul>
+<pre><code>GET /employees/7
+Authorization: Bearer TOKEN</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>26 / 40 · api.pptx · Slides 5, 8</small></p><nav aria-label="Card 26 navigation"><a href="#card-25">Previous</a><a href="#card-27">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-27" aria-labelledby="card-27-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-27-title">GET vs. POST</h2>
+<ul class="recall"><li>GET reads a resource.</li><li>POST submits data, often to create a resource.</li></ul>
+<pre><code>GET /employees
+
+POST /employees
+{&quot;name&quot;: &quot;Ana&quot;}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>27 / 40 · api.pptx · Slides 9–11</small></p><nav aria-label="Card 27 navigation"><a href="#card-26">Previous</a><a href="#card-28">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-28" aria-labelledby="card-28-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-28-title">PUT, PATCH, DELETE</h2>
+<ul class="recall"><li>PUT replaces the resource.</li><li>PATCH changes selected fields.</li><li>DELETE removes the resource.</li></ul>
+<pre><code>PATCH /employees/7
+{&quot;email&quot;:&quot;new@example.com&quot;}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>28 / 40 · api.pptx · Slides 9–11</small></p><nav aria-label="Card 28 navigation"><a href="#card-27">Previous</a><a href="#card-29">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-29" aria-labelledby="card-29-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-29-title">HTTP request parts</h2>
+<ul class="recall"><li>Method: action to take.</li><li>Path: target resource.</li><li>Headers: request metadata.</li><li>Body: data sent to the server.</li></ul>
+<pre><code>POST /employees
+Content-Type: application/json
+
+{&quot;name&quot;:&quot;Ana&quot;}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>29 / 40 · api.pptx · Slides 8–12</small></p><nav aria-label="Card 29 navigation"><a href="#card-28">Previous</a><a href="#card-30">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-30" aria-labelledby="card-30-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-30-title">HTTP request headers</h2>
+<ul class="recall"><li>Content-Type: format sent.</li><li>Accept: response format wanted.</li><li>Authorization: credentials.</li></ul>
+<pre><code>Content-Type: application/json
+Accept: application/json
+Authorization: Bearer TOKEN</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>30 / 40 · api.pptx · Slides 10–11</small></p><nav aria-label="Card 30 navigation"><a href="#card-29">Previous</a><a href="#card-31">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-31" aria-labelledby="card-31-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-31-title">HTTP response &amp; success</h2>
+<ul class="recall"><li>Response: status, headers, optional body.</li><li>200: OK. 201: resource created.</li><li>204: success with no body.</li></ul>
+<pre><code>HTTP/1.1 201 Created
+Location: /employees/7
+
+{&quot;id&quot;: 7, &quot;name&quot;: &quot;Ana&quot;}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>31 / 40 · api.pptx · Slides 12–13</small></p><nav aria-label="Card 31 navigation"><a href="#card-30">Previous</a><a href="#card-32">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-32" aria-labelledby="card-32-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-32-title">HTTP error codes</h2>
+<table class="study-table"><thead><tr><th scope="col">Code</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>400</td><td>Bad request, e.g. invalid input</td></tr><tr><td>401</td><td>Missing or invalid authentication</td></tr><tr><td>404</td><td>Requested resource was not found</td></tr><tr><td>500</td><td>Unexpected server error</td></tr></tbody></table>
+</div></section>
+<footer class="card-meta"><p><small>32 / 40 · api.pptx · Slides 12–13</small></p><nav aria-label="Card 32 navigation"><a href="#card-31">Previous</a><a href="#card-33">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-33" aria-labelledby="card-33-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-33-title">FastAPI startup</h2>
+<ul class="recall"><li>Route decorator maps method</li><li>Uvicorn serves the app</li><li>Lifespan initializes data</li></ul>
+<pre><code>@app.get(&#39;/&#39;)
+def root():
+    return {&#39;ready&#39;: True}
+# uvicorn app:app --reload</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>33 / 40 · api.pptx · Slides 14–17</small></p><nav aria-label="Card 33 navigation"><a href="#card-32">Previous</a><a href="#card-34">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-34" aria-labelledby="card-34-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-34-title">FastAPI: path vs. body</h2>
+<ul class="recall"><li>GET reads an ID from the URL.</li><li>POST reads fields from a JSON body mapped to a model.</li></ul>
+<pre><code>GET /employee/7
+# id = 7
+
+POST /employee
+{&quot;name&quot;: &quot;Ana&quot;}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>34 / 40 · api.pptx · Slides 18–19</small></p><nav aria-label="Card 34 navigation"><a href="#card-33">Previous</a><a href="#card-35">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-35" aria-labelledby="card-35-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-35-title">APIRouter</h2>
+<ul class="recall"><li>Group routes by feature</li><li>Prefix: /employee</li><li>include_router registers it</li></ul>
+<pre><code>router = APIRouter(
+    prefix=&#39;/employee&#39;)
+app.include_router(router)</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>35 / 40 · intro to security.pptx · Slides 1–4</small></p><nav aria-label="Card 35 navigation"><a href="#card-34">Previous</a><a href="#card-36">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-36" aria-labelledby="card-36-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-36-title">Encryption vs. hashing</h2>
+<table class="study-table compare"><thead><tr><th scope="col">Encryption</th><th scope="col">Hashing</th></tr></thead><tbody><tr><td>Reversible with a key</td><td>One-way digest</td></tr><tr><td>Protects confidentiality</td><td>Supports verification</td></tr><tr><td>HTTPS protects data in transit</td><td>Salted hashes protect passwords</td></tr></tbody></table>
+</div></section>
+<footer class="card-meta"><p><small>36 / 40 · intro to security.pptx · Slides 5–7</small></p><nav aria-label="Card 36 navigation"><a href="#card-35">Previous</a><a href="#card-37">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-37" aria-labelledby="card-37-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-37-title">Password verification</h2>
+<ul class="recall"><li>Store a salted password hash.</li><li>A password-hashing library verifies login attempts.</li></ul>
+<pre><code>ph = PasswordHasher()
+stored = ph.hash(password)
+ph.verify(stored, entered)</code></pre>
+<p class="example-note">Argon2 example. The library generates the salt.</p>
+</div></section>
+<footer class="card-meta"><p><small>37 / 40 · intro to security.pptx · Slides 5–7</small></p><nav aria-label="Card 37 navigation"><a href="#card-36">Previous</a><a href="#card-38">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-38" aria-labelledby="card-38-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-38-title">DDoS &amp; rate limits</h2>
+<ul class="recall"><li>DDoS floods a service from many sources.</li><li>Cap requests per IP, account, or key per time window.</li><li>Distributed traffic can still overload the service.</li></ul>
+<pre><code># Example: 60 requests/min
+HTTP/1.1 429 Too Many Requests</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>38 / 40 · intro to security.pptx · Slides 8–9</small></p><nav aria-label="Card 38 navigation"><a href="#card-37">Previous</a><a href="#card-39">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-39" aria-labelledby="card-39-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-39-title">Axios request handling</h2>
+<ul class="recall"><li>GET employee 7. Use its data on success and show an error on failure.</li></ul>
+<pre><code>try {
+  const r = await axios.get(
+    &#x27;/employees/7&#x27;);
+  show(r.data);
+} catch {
+  showError();
+}</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>39 / 40 · intro to security.pptx · Slides 10–12</small></p><nav aria-label="Card 39 navigation"><a href="#card-38">Previous</a><a href="#card-40">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-40" aria-labelledby="card-40-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-40-title">CORS in the browser</h2>
+<ul class="recall"><li>Origin = scheme + host + port.</li><li>The browser checks what origins the API allows.</li><li>Postman skips browser CORS checks.</li></ul>
+<pre><code>allow_origins=[
+  &#x27;http://localhost:3000&#x27;
+]</code></pre>
+<p class="example-note">Allow the page on port 3000 to read the API on port 8000.</p>
+</div></section>
+<footer class="card-meta"><p><small>40 / 40 · intro to security.pptx · Slides 13–14</small></p><nav aria-label="Card 40 navigation"><a href="#card-39">Previous</a><a href="#top">Index</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

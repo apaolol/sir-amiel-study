@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-subject="adbms">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADBMS reviewer</title>
+<style>
+:root{color-scheme:light;--ink:#182527;--muted:#475f60;--accent:#24594f;--line:#d9e3dd;--paper:#fffefa;--wash:#edf2ed;--surface:#fff;--code:#17282b}
+:root[data-subject="webdev"]{--accent:#284f79;--line:#dbe4ee;--wash:#eef3f9;--paper:#fbfdff}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #957117;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin-block-start:0}
+h1,h2,h3{line-height:1.15}
+h1{font:clamp(2.45rem,7vw,4.8rem)/.99 Georgia,serif;letter-spacing:-.055em;margin-bottom:.7rem}
+h2{font:clamp(1.65rem,4vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin-bottom:.7rem}
+h3{font-size:1.1rem;margin-bottom:.5rem}
+.masthead{border-bottom:1px solid var(--line);background:var(--wash)}
+.mast-inner,.wrap{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+.mast-inner{min-height:3.7rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.55rem}
+.brand{font-weight:750;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{padding:.22rem .55rem;border-radius:.35rem;text-decoration:none;font-size:.9rem}
+nav a[aria-current=page]{background:var(--accent);color:#fff}
+.hero{margin:2.3rem 0 1.6rem}
+.hero p{color:var(--muted);max-width:70ch;margin:0}
+.wrap{padding-bottom:3rem}
+.review-grid{display:grid;grid-template-columns:15rem minmax(0,1fr);align-items:start;gap:2rem}
+.contents{position:sticky;top:1rem;background:var(--wash);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+.contents ol{margin:0;padding-left:1.3rem}
+.contents li+li{margin-top:.35rem}
+.lecture{padding:1.2rem 0 .8rem;border-top:2px solid var(--accent)}
+.lesson{padding:.8rem 0;border-top:1px solid var(--line)}
+.source{font-size:.83rem;color:var(--muted);margin:0}
+.lesson p{margin-bottom:.65rem}
+.lesson p.source{margin-bottom:0}
+pre{padding:.85rem 1rem;border-radius:.45rem;background:var(--code);color:#eff9f7;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;tab-size:4}
+code{font-family:ui-monospace,Consolas,monospace}
+.essay{margin-top:1.1rem;padding:1.2rem;background:var(--wash);border-radius:.75rem}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700}
+details ol{margin:.55rem 0 0;padding-left:1.35rem}
+.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem);border-radius:.8rem}
+.quiz-wrap{max-width:920px}
+.quiz-topline,.controls,.watch-options{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.quiz-topline{justify-content:space-between;margin-bottom:.75rem}
+.controls{margin-top:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid #859999;border-radius:.45rem;padding:.42rem .75rem;min-height:2.5rem}
+button{cursor:pointer;font-weight:650}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover{box-shadow:0 0 0 2px var(--line)}
+textarea{width:100%;resize:vertical;min-height:10rem;font:inherit;padding:.75rem;border:1px solid #859999;border-radius:.45rem;background:var(--paper);color:var(--ink)}
+.answer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1rem}
+.answer-grid label{font-weight:700}
+.answer-grid textarea{margin-top:.35rem}
+.answer-panel{background:var(--wash);border-radius:.6rem;padding:1rem}
+.answer-panel ul{padding-left:1.2rem;margin:.4rem 0 .7rem}
+.judgement{border:0;padding:0;margin:1rem 0 0}
+.judgement legend{font-weight:700}
+small,.hint{color:var(--muted)}
+.watch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 2rem;align-items:start}
+.watch-preview{margin:0;display:grid;justify-items:center;gap:.7rem}
+.watch-preview canvas{display:block;max-width:100%;height:auto}
+.watch-options{align-items:end}
+.watch-options label{display:grid;font-weight:650;gap:.15rem}
+.watch-help{margin:1rem 0}
+.watch-controls{justify-content:center;margin:0}
+.watch-preview figcaption{text-align:center}
+@media(max-width:700px){.review-grid,.watch-grid,.answer-grid{grid-template-columns:1fr}.contents{position:static}.mast-inner{justify-content:flex-start}.hero{margin-top:1.55rem}}
+@media print{.masthead,.contents,.controls{display:none}.review-grid{display:block}.lesson{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-inner"><a class="brand" href="adbms-reviewer.html">ADBMS</a><nav aria-label="Study kit"><a href="adbms-reviewer.html" aria-current="page">Reviewer</a><a href="adbms-watch.html">Watch cards</a><a href="adbms-quiz.html">Self-check quiz</a><a href="webdev-reviewer.html">Web Development</a></nav></div></header>
+<main class="wrap "><header class="hero"><h1>ADBMS reviewer</h1><p>Lecture notes, worked examples, and practice for the essay exam.</p></header>
+<div class="review-grid"><aside class="contents"><h3>Lecture order</h3><ol><li><a href="#lecture-1">OLTP, OLAP, and data pipelines</a></li><li><a href="#lecture-2">Parquet and DuckDB</a></li><li><a href="#lecture-3">Database identifiers</a></li><li><a href="#lecture-4">Data cleaning in PostgreSQL</a></li><li><a href="#essay">Essay Exam Prep</a></li></ol></aside><div><section class="lecture" id="lecture-1"><h2>OLTP, OLAP, and data pipelines</h2>
+<article class="lesson"><h3>OLTP vs. OLAP</h3><p>OLTP (online transaction processing) records day-to-day actions such as orders, payments, and inventory updates. Many users can act concurrently, so fast, reliable inserts and updates matter. A typical query touches one or a few complete rows. OLAP (online analytical processing) answers questions across many records and viewpoints, such as monthly revenue by region and product. It is read-heavy and often aggregates large datasets. Row-oriented storage often suits OLTP and column-oriented storage often suits OLAP. These are common design choices, not requirements. The lecture names Redshift and Snowflake as analytical examples. The lecture also illustrates PostgreSQL, SQL Server, MariaDB, and MySQL on the transaction side and DuckDB on the analytical side.</p><p class="source">6 etl.pptx · Slides 1–6</p></article>
+<article class="lesson"><h3>Data warehouse &amp; staging</h3><p>A data warehouse brings operational data from multiple sources together for reporting and analysis. A data pipeline moves data from sources through ingestion, transformation, and storage. The staging area sits between the operational sources and the presentation area. It is both working storage and a place for preparation jobs. The class compares it to a restaurant kitchen: staff prepare raw ingredients before serving the finished meal. Analysts query the curated presentation layer. Example: stage checkout and store records, standardize dates and product IDs, then publish sales data that analysts can group by store and month.</p><p class="source">6 etl.pptx · Slides 7, 10–15</p></article>
+<article class="lesson"><h3>ETL pipeline</h3><p>In ETL, extract collects data from sources such as apps, SaaS systems, or sensors. Transform validates, cleans, and reshapes it into the destination schema, such as pulling fields out of nested JSON. Load writes the result to a target repository such as a data warehouse. Validation at ingestion can catch bad records early. The deck also mentions landing raw data first so it can be reprocessed. Clarification: ETL describes transforming before loading the curated target. Landing raw data first and transforming it inside a warehouse is commonly called ELT when the warehouse is the initial destination.</p><p class="source">6 etl.pptx · Slides 7–12, 14</p></article>
+<article class="lesson"><h3>Bronze, silver, and gold</h3><p>The diagram shows sources such as CRM, logs, and ERP flowing into layers of increasing data quality. Bronze lands raw data. Silver filters, cleans, and augments it. Gold publishes business-level data used by dashboards, reporting, and analytics. For example, retain raw checkout events in bronze, standardize their currency and timestamps in silver, and publish regional sales totals in gold.</p><p class="source">6 etl.pptx · Slides 13</p></article>
+<article class="lesson"><h3>Batch vs. streaming</h3><p>Batch pipelines collect a group of records and run at an interval, often off-peak when jobs are large. A monthly accounting report can tolerate this delay. Streaming pipelines process events continuously, often through a broker such as Kafka. Each sale can become an event, with related events grouped in a stream or topic. Near-real-time stock availability benefits from lower latency. The choice depends on how long downstream users can wait and how much continuous processing the system needs.</p><p class="source">6 etl.pptx · Slides 8–9</p></article></section>
+<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;margin:.5rem 0 1rem"><caption style="text-align:left;font-weight:700">Workload and pipeline choices</caption><thead><tr><th scope="col" style="text-align:left;padding:.4rem;border-bottom:2px solid var(--accent)">Task</th><th scope="col" style="text-align:left;padding:.4rem;border-bottom:2px solid var(--accent)">Approach</th><th scope="col" style="text-align:left;padding:.4rem;border-bottom:2px solid var(--accent)">Why it fits</th></tr></thead><tbody><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Register a sale</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">OLTP</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Write a small transaction quickly</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Compare revenue over months</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">OLAP</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Aggregate historical records</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Prepare reports overnight</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Batch ETL</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Group processing into a scheduled run</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Update stock after each sale</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Streaming</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Process events continuously</td></tr></tbody></table></div><section class="lecture" id="lecture-2"><h2>Parquet and DuckDB</h2>
+<article class="lesson"><h3>Parquet format</h3><p>Apache Parquet is an open, language-agnostic column-oriented file format used in analytics. It stores values by column within row groups so a compatible query engine can read selected columns. Similar values can be encoded and compressed efficiently. It supports typed and nested data and can be exchanged across tools. Operational records can remain in a transactional database while a pipeline exports them to Parquet for analytics. Parquet is a file format and DuckDB is a query engine.</p><p class="source">7 PARQUET.pptx · Slides 1–3, 6</p></article>
+<article class="lesson"><h3>Parquet vs. CSV</h3><p>CSV is readable plain text and useful for simple exchanges. A reader commonly parses entire lines and infers types or receives a schema separately. Parquet stores typed columns and supports compression and nested values. A query that reads a subset of columns can scan less and may cost less on services that charge by scanned bytes. The deck’s comparison illustrates savings on particular datasets. Results depend on the data, query, and engine. Example: computing total sales from a large export needs the amount column, while opening a small flat file in a text editor favors CSV. Slide 5 gives one benchmark with a roughly 34× query speedup. Use that as a measured example for the dataset shown.</p><p class="source">7 PARQUET.pptx · Slides 4–5</p></article>
+<article class="lesson"><h3>CSV to Parquet</h3><p>DuckDB is an embedded relational database designed for analytical queries. In the slide, read_csv_auto reads and infers the CSV columns, SELECT chooses the records to export, and COPY writes them to a Parquet file. Inspect inferred types when a value such as a product code with leading zeroes needs to stay text. (Clarification.)</p><pre><code>COPY (SELECT * FROM read_csv_auto(&#39;input.csv&#39;))
+TO &#39;output.parquet&#39; (FORMAT PARQUET);</code></pre><p class="source">7 PARQUET.pptx · Slides 7–8</p></article>
+<article class="lesson"><h3>DuckDB file queries</h3><p>The installation screenshot shows pip install duckdb. The Python module provides duckdb.sql() for SQL queries against its default in-memory connection. A read query yields a relation, so you can continue querying or fetch/display results with show(). Use execute() for statements such as CREATE TABLE and INSERT. DuckDB can read CSV, Parquet, and JSON through methods such as read_parquet(), or query filenames directly in SQL.</p><pre><code>import duckdb
+duckdb.sql(&#39;SELECT 42&#39;).show()
+duckdb.sql(&quot;SELECT SUM(amount) FROM &#39;sales.parquet&#39;&quot;).show()</code></pre><p class="source">7 PARQUET.pptx · Slides 8–11</p></article>
+<article class="lesson"><h3>DuckDB persistence</h3><p>An in-memory database is useful for temporary work. Tables in it disappear when the connection ends. Supply a path to duckdb.connect() to persist the database file, then reopen the same path and query its tables. This database file is distinct from the input or output Parquet file.</p><pre><code>con = duckdb.connect(&#39;my_sales.duckdb&#39;)
+con.execute(&#39;CREATE TABLE IF NOT EXISTS sales (qty INTEGER)&#39;)
+con.execute(&#39;INSERT INTO sales VALUES (2)&#39;)
+con.close()
+con = duckdb.connect(&#39;my_sales.duckdb&#39;)
+con.sql(&#39;SELECT * FROM sales&#39;).show()
+con.close()</code></pre><p class="source">7 PARQUET.pptx · Slides 12–13</p></article></section>
+<section class="lecture" id="lecture-3"><h2>Database identifiers</h2>
+<article class="lesson"><h3>Auto-increment IDs</h3><p>A record needs a stable identifier to distinguish it and support relationships. An auto-increment ID is a number generated by the database when a row is inserted. PostgreSQL uses an IDENTITY column, and PRIMARY KEY adds uniqueness and non-null constraints. BIGINT keys are compact and generally index efficiently. They fit a traditional centralized database. Clarification: gaps can occur, and two independent databases can generate the same number.</p><pre><code>CREATE TABLE users (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT
+);
+INSERT INTO users (name) VALUES (&#39;Mary&#39;);</code></pre><p class="source">8 uuid.pptx · Slides 1–4, 8</p></article>
+<article class="lesson"><h3>UUID identifiers</h3><p>A UUID is a 128-bit identifier usually displayed as 36 characters, including hyphens. Independent generators can issue IDs with a very low collision probability, allowing services or offline clients to create records before syncing. A database constraint should still enforce uniqueness. UUIDs generally take more room than BIGINT. Public UUIDs can make guessing nearby IDs harder, and the backend must still authenticate and authorize requests.</p><pre><code>CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT
+);</code></pre><p class="source">8 uuid.pptx · Slides 5–9</p></article>
+<article class="lesson"><h3>UUIDv4 vs. UUIDv7</h3><p>UUIDv4 is randomly generated and provides no natural chronological ordering. New values can land throughout a B-tree index. UUIDv7 contains a timestamp and is roughly ordered by generation time, so inserts usually cluster better. This can help with frequent inserts while allowing IDs from independent generators. The deck shows DEFAULT uuidv7() for PostgreSQL 18. Clarification: v7 exposes a timestamp component and approximate generation order can differ from business-event order.</p><p class="source">8 uuid.pptx · Slides 10–11</p></article>
+<article class="lesson"><h3>Choosing a key design</h3><p>Choose BIGINT alone when one primary database allocates IDs and compact keys are important. Choose UUIDv7 when multiple services or offline clients create records and time-ordered IDs are useful. A hybrid uses BIGINT for internal joins and a separate unique UUID for public lookups. That preserves compact internal references and separates API-facing identifiers at the cost of another index and additional storage.</p><p class="source">8 uuid.pptx · Slides 8–14</p></article></section>
+<section class="lecture" id="lecture-4"><h2>Data cleaning in PostgreSQL</h2>
+<article class="lesson"><h3>DISTINCT</h3><p>SELECT DISTINCT returns one result row for each unique combination of the selected columns. It is useful for listing unique names and cities or producing a deduplicated report. The query does not delete stored rows. Clarification: two customers with the same name and city may be different people, so choose deduplication keys that fit the task.</p><pre><code>SELECT DISTINCT name, city FROM customers;</code></pre><p class="source">9 data cleaning.pptx · Slides 2</p></article>
+<article class="lesson"><h3>SPLIT_PART</h3><p>PostgreSQL SPLIT_PART separates text by a delimiter and returns the requested field. With a space delimiter and index 1, the lecture’s full names return the first token. Use this when an input uses a consistent separator. Clarification: a first token is an unreliable general model for personal names, and leading or repeated delimiters affect the fields.</p><pre><code>SELECT SPLIT_PART(full_name, &#39; &#39;, 1) AS first_name FROM employees;</code></pre><p class="source">9 data cleaning.pptx · Slides 3</p></article>
+<article class="lesson"><h3>TRIM</h3><p>TRIM removes spaces from the beginning and end of a value in the lecture example. This helps normalize imported names before comparison or display. It preserves internal spaces, so a multiword name keeps its words separated.</p><pre><code>SELECT TRIM(name) AS clean_name FROM customers;</code></pre><p class="source">9 data cleaning.pptx · Slides 4</p></article>
+<article class="lesson"><h3>CONCAT</h3><p>CONCAT combines fields and literal text into one string. Use a literal space as the separator to create a readable full name for display. Clarification: PostgreSQL CONCAT skips NULL arguments, so a separator can still appear when a name component is missing.</p><pre><code>SELECT CONCAT(first_name, &#39; &#39;, last_name) AS full_name FROM customers;</code></pre><p class="source">9 data cleaning.pptx · Slides 5</p></article>
+<article class="lesson"><h3>NULL and IS NULL</h3><p>NULL represents missing or unknown data. Use IS NULL to find rows without an email. Clarification: a comparison such as email = NULL evaluates to unknown, and an empty string is a distinct value.</p><pre><code>SELECT name FROM customers WHERE email IS NULL;</code></pre><p class="source">9 data cleaning.pptx · Slides 6</p></article>
+<article class="lesson"><h3>COALESCE</h3><p>COALESCE checks its arguments from left to right and returns the first non-NULL value. For a missing email, it substitutes a display label while preserving actual emails. The SELECT expression presents a fallback without modifying stored data.</p><pre><code>SELECT name, COALESCE(email, &#39;No Email&#39;) AS email FROM customers;</code></pre><p class="source">9 data cleaning.pptx · Slides 6–7</p></article></section><section class="essay" id="essay"><h2>Essay Exam Prep</h2><h3>What to explain in your own words</h3><ul><li>Classify workloads by query pattern, latency, and whether the work changes operational data or summarizes history.</li><li>Trace source → staging → curated warehouse → report. Name a transformation and explain why batch or streaming fits.</li><li>Justify Parquet with selected-column scans and compression. Distinguish a Parquet export from a persistent DuckDB database.</li><li>Compare key size, coordination, index locality, and public exposure when choosing BIGINT, UUIDv4, UUIDv7, or a hybrid.</li><li>Distinguish changing query output from updating stored rows when cleaning data.</li></ul><h3>Practice questions and answer outlines</h3><details><summary>An online store needs live stock updates and a monthly sales dashboard. Design the path from checkout to the dashboard.</summary><ol><li>Define OLTP at checkout and OLAP for historical summaries.</li><li>Use streaming for fresh stock events and a scheduled batch for monthly reporting if its delay is acceptable.</li><li>Describe extract, transformation, load, and staging. Justify Parquet if the analytics queries read only a few sales fields.</li></ol></details>
+<details><summary>Two stores create orders offline, then synchronize. Which identifier strategy fits, and how would you expose orders in a public API?</summary><ol><li>Contrast a centrally generated BIGINT with independently generated UUIDs.</li><li>Explain v4 randomness versus v7 timestamp locality. Consider a hybrid when internal joins and public IDs have different needs.</li><li>Describe authorization separately from the identifier choice.</li></ol></details>
+<details><summary>An imported customer file has repeated rows, extra spaces, and missing emails. Prepare a readable report.</summary><ol><li>Use TRIM before deduplication and DISTINCT over the intended result columns.</li><li>Use IS NULL to find missing emails and COALESCE to show a fallback.</li><li>Explain how SPLIT_PART or CONCAT could derive display columns and why SELECT leaves source records intact.</li></ol></details></section></div></div>
+</main>
+
+</body>
+</html>

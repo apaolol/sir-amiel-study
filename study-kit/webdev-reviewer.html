@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-subject="webdev">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Development reviewer</title>
+<style>
+:root{color-scheme:light;--ink:#182527;--muted:#475f60;--accent:#24594f;--line:#d9e3dd;--paper:#fffefa;--wash:#edf2ed;--surface:#fff;--code:#17282b}
+:root[data-subject="webdev"]{--accent:#284f79;--line:#dbe4ee;--wash:#eef3f9;--paper:#fbfdff}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #957117;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin-block-start:0}
+h1,h2,h3{line-height:1.15}
+h1{font:clamp(2.45rem,7vw,4.8rem)/.99 Georgia,serif;letter-spacing:-.055em;margin-bottom:.7rem}
+h2{font:clamp(1.65rem,4vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin-bottom:.7rem}
+h3{font-size:1.1rem;margin-bottom:.5rem}
+.masthead{border-bottom:1px solid var(--line);background:var(--wash)}
+.mast-inner,.wrap{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+.mast-inner{min-height:3.7rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.55rem}
+.brand{font-weight:750;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{padding:.22rem .55rem;border-radius:.35rem;text-decoration:none;font-size:.9rem}
+nav a[aria-current=page]{background:var(--accent);color:#fff}
+.hero{margin:2.3rem 0 1.6rem}
+.hero p{color:var(--muted);max-width:70ch;margin:0}
+.wrap{padding-bottom:3rem}
+.review-grid{display:grid;grid-template-columns:15rem minmax(0,1fr);align-items:start;gap:2rem}
+.contents{position:sticky;top:1rem;background:var(--wash);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+.contents ol{margin:0;padding-left:1.3rem}
+.contents li+li{margin-top:.35rem}
+.lecture{padding:1.2rem 0 .8rem;border-top:2px solid var(--accent)}
+.lesson{padding:.8rem 0;border-top:1px solid var(--line)}
+.source{font-size:.83rem;color:var(--muted);margin:0}
+.lesson p{margin-bottom:.65rem}
+.lesson p.source{margin-bottom:0}
+pre{padding:.85rem 1rem;border-radius:.45rem;background:var(--code);color:#eff9f7;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;tab-size:4}
+code{font-family:ui-monospace,Consolas,monospace}
+.essay{margin-top:1.1rem;padding:1.2rem;background:var(--wash);border-radius:.75rem}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700}
+details ol{margin:.55rem 0 0;padding-left:1.35rem}
+.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem);border-radius:.8rem}
+.quiz-wrap{max-width:920px}
+.quiz-topline,.controls,.watch-options{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.quiz-topline{justify-content:space-between;margin-bottom:.75rem}
+.controls{margin-top:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid #859999;border-radius:.45rem;padding:.42rem .75rem;min-height:2.5rem}
+button{cursor:pointer;font-weight:650}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover{box-shadow:0 0 0 2px var(--line)}
+textarea{width:100%;resize:vertical;min-height:10rem;font:inherit;padding:.75rem;border:1px solid #859999;border-radius:.45rem;background:var(--paper);color:var(--ink)}
+.answer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1rem}
+.answer-grid label{font-weight:700}
+.answer-grid textarea{margin-top:.35rem}
+.answer-panel{background:var(--wash);border-radius:.6rem;padding:1rem}
+.answer-panel ul{padding-left:1.2rem;margin:.4rem 0 .7rem}
+.judgement{border:0;padding:0;margin:1rem 0 0}
+.judgement legend{font-weight:700}
+small,.hint{color:var(--muted)}
+.watch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 2rem;align-items:start}
+.watch-preview{margin:0;display:grid;justify-items:center;gap:.7rem}
+.watch-preview canvas{display:block;max-width:100%;height:auto}
+.watch-options{align-items:end}
+.watch-options label{display:grid;font-weight:650;gap:.15rem}
+.watch-help{margin:1rem 0}
+.watch-controls{justify-content:center;margin:0}
+.watch-preview figcaption{text-align:center}
+@media(max-width:700px){.review-grid,.watch-grid,.answer-grid{grid-template-columns:1fr}.contents{position:static}.mast-inner{justify-content:flex-start}.hero{margin-top:1.55rem}}
+@media print{.masthead,.contents,.controls{display:none}.review-grid{display:block}.lesson{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-inner"><a class="brand" href="webdev-reviewer.html">Web Development</a><nav aria-label="Study kit"><a href="webdev-reviewer.html" aria-current="page">Reviewer</a><a href="webdev-watch.html">Watch cards</a><a href="webdev-quiz.html">Self-check quiz</a><a href="adbms-reviewer.html">ADBMS</a></nav></div></header>
+<main class="wrap "><header class="hero"><h1>Web Development reviewer</h1><p>Lecture notes, worked examples, and practice for the essay exam.</p></header>
+<div class="review-grid"><aside class="contents"><h3>Lecture order</h3><ol><li><a href="#lecture-1">HTML structure</a></li><li><a href="#lecture-2">HTML grouping and the CSS box model</a></li><li><a href="#lecture-3">CSS and Flexbox</a></li><li><a href="#lecture-4">Inputs and JavaScript</a></li><li><a href="#lecture-5">Backend development</a></li><li><a href="#lecture-6">APIs and HTTP</a></li><li><a href="#lecture-7">Routing, browser requests, and security</a></li><li><a href="#essay">Essay Exam Prep</a></li></ol></aside><div><section class="lecture" id="lecture-1"><h2>HTML structure</h2>
+<article class="lesson"><h3>HTML document structure</h3><p>HTML (HyperText Markup Language) uses elements to structure web pages. The doctype tells the browser to use standards mode (clarification). The html element contains head (page information such as title) and body (content rendered in the page). A typical element has opening and closing tags, like &lt;p&gt; and &lt;/p&gt;. An image uses the void element &lt;img&gt; with a src attribute. Clarification: supply alt text for meaningful images.</p><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;title&gt;Study notes&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Study notes&lt;/h1&gt;&lt;p&gt;Lecture one&lt;/p&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre><p class="source">webdev1.pptx · Slides 1–5</p></article>
+<article class="lesson"><h3>Headings and lists</h3><p>Headings mark the hierarchy of sections from h1 to h6. Use &lt;ol&gt; when sequence matters and &lt;ul&gt; when it does not. Each item is an &lt;li&gt;. The unordered-list example on slide 8 shows &lt;ol&gt; in its snippet, while the slide description correctly specifies &lt;ul&gt;.</p><pre><code>&lt;h2&gt;Ingredients&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Rice&lt;/li&gt;&lt;li&gt;Water&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;Steps&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Wash the rice&lt;/li&gt;&lt;li&gt;Cook the rice&lt;/li&gt;&lt;/ol&gt;</code></pre><p class="source">webdev1.pptx · Slides 6–8</p></article></section>
+<section class="lecture" id="lecture-2"><h2>HTML grouping and the CSS box model</h2>
+<article class="lesson"><h3>Containers and links</h3><p>A &lt;div&gt; groups content so CSS or JavaScript can target it. An anchor &lt;a&gt; uses href to link to another page or to an id on the same page. Inline styles use the style attribute with CSS declarations, such as color, font-size, font-family, font-weight, and text-align.</p><pre><code>&lt;a href=&quot;#notes&quot;&gt;Go to notes&lt;/a&gt;
+&lt;div id=&quot;notes&quot; style=&quot;text-align: center;&quot;&gt;
+  &lt;h2&gt;Notes&lt;/h2&gt;&lt;p&gt;Review before the quiz.&lt;/p&gt;
+&lt;/div&gt;</code></pre><p class="source">webdev2.pptx · Slides 1–3</p></article>
+<article class="lesson"><h3>CSS box model</h3><p>Every element box has a content area, inner padding, a border, and an outer margin. Width and height set the content size by default. Padding enlarges the space between content and border. Margin separates the element from neighboring boxes. Individual sides can be styled with properties such as padding-left or margin-top. Clarification: with box-sizing: border-box, the declared width includes padding and border.</p><pre><code>.card { width: 200px; padding: 12px; border: 1px solid; margin: 16px; }</code></pre><p class="source">webdev2.pptx · Slides 4–5</p></article></section>
+<section class="lecture" id="lecture-3"><h2>CSS and Flexbox</h2>
+<article class="lesson"><h3>Where CSS goes</h3><p>CSS controls typography, colors, backgrounds, spacing, layout, and responsive presentation. Inline CSS affects the element carrying the style attribute. An internal &lt;style&gt; block in the head is useful for styles specific to a page. An external stylesheet linked in the head can serve many pages and makes shared updates easier.</p><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</code></pre><p class="source">webdev3.pptx · Slides 1–3</p></article>
+<article class="lesson"><h3>Flexbox axes</h3><p>Flexbox aligns and distributes space among a container’s direct children. Start with display: flex on the parent. flex-direction picks row, column, or a reversed direction. justify-content controls placement along the main axis, with options such as center or space-between. align-items controls the cross axis, with options such as center, stretch, or baseline. For a column, the main axis runs along the column.</p><pre><code>.toolbar { display: flex; flex-direction: row; justify-content: space-between; align-items: center; }</code></pre><p class="source">webdev3.pptx · Slides 4–6</p></article>
+<article class="lesson"><h3>Flexbox wrapping</h3><p>flex-wrap controls whether flex items stay on one line or move to other lines when space runs out. The default nowrap keeps a single line. wrap allows a responsive set of cards to flow onto additional lines. wrap-reverse reverses the cross-axis stacking direction.</p><pre><code>.cards { display: flex; flex-wrap: wrap; }</code></pre><p class="source">webdev3.pptx · Slides 5–6</p></article></section>
+<section class="lecture" id="lecture-4"><h2>Inputs and JavaScript</h2>
+<article class="lesson"><h3>Text, email, and passwords</h3><p>Input types tell the browser how to collect data. text accepts general text, email expresses an email format, and password masks characters on screen. name identifies the field when submitted. placeholder shows a hint. Clarification: use labels and validate submitted values on the backend. Masking only changes what appears on screen.</p><pre><code>&lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;password&quot;&gt;&lt;/label&gt;</code></pre><p class="source">inputs and js.pptx · Slides 1–2</p></article>
+<article class="lesson"><h3>Choices, dates, and buttons</h3><p>Radio buttons with a shared name allow one selection from the group. Checkboxes let users turn options on or off independently. A date input captures a calendar date. A select element contains option values. A button can trigger JavaScript when clicked. Use type=&quot;button&quot; for a scripted action and type=&quot;submit&quot; to submit a form (clarification).</p><pre><code>&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mode&quot; value=&quot;online&quot;&gt;Online&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mode&quot; value=&quot;onsite&quot;&gt;On-site&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;reminders&quot;&gt;Send reminders&lt;/label&gt;</code></pre><p class="source">inputs and js.pptx · Slides 3–7</p></article>
+<article class="lesson"><h3>JavaScript, script, and scope</h3><p>Browser JavaScript adds interaction to HTML and CSS. Place JavaScript inside a script element in the head or body. console.log() prints to the developer console. let and const have block scope, so a binding declared in an if block is only visible inside that block. Use let for a changing value and const for a binding you will not reassign. Clarification: a const object’s properties can still change.</p><pre><code>let count = 0;
+const label = &#39;Clicks&#39;;
+if (count === 0) { let note = &#39;Ready&#39;; console.log(note); }
+count += 1;</code></pre><p class="source">inputs and js.pptx · Slides 8–12</p></article>
+<article class="lesson"><h3>JavaScript data types</h3><p>The eight types taught are String (text), Number (ordinary numeric values), BigInt (large integers, e.g. 25n), Boolean (true or false), Undefined (e.g. a declared variable awaiting assignment), Null (explicit absence), Symbol (unique identifier), and Object (structured data, including arrays and dates). Pick a type that reflects what the value means. For example, a product ID with leading zeroes can be a string. Clarification: null is a primitive despite the historical typeof null result.</p><p class="source">inputs and js.pptx · Slides 13–15</p></article>
+<article class="lesson"><h3>Operators and conditions</h3><p>= assigns a value. Arithmetic includes +, -, *, /, ** (power), % (remainder), and ++/--. Comparisons yield booleans. == and != allow coercion, while === and !== compare without it. Relational comparisons include &gt;, &lt;, &gt;=, and &lt;=. An if statement runs its block when the condition is truthy. An else if checks a further case and else handles the remaining case.</p><pre><code>const score = 5;
+console.log(score == &#39;5&#39;, score === &#39;5&#39;); // true, false
+if (score &gt;= 5) { console.log(&#39;Pass&#39;); } else { console.log(&#39;Retry&#39;); }</code></pre><p class="source">inputs and js.pptx · Slides 16–20</p></article>
+<article class="lesson"><h3>Loops and loop control</h3><p>Use for when initialization, condition, and update make a clear iteration pattern. Use while when a condition controls how long to repeat. break exits the loop. continue skips the remainder of the current iteration. Ensure the condition can eventually become false.</p><pre><code>for (let i = 0; i &lt; 5; i++) {
+  if (i === 1) continue;
+  if (i === 4) break;
+  console.log(i); // prints 0, 2, 3 across the run
+}</code></pre><p class="source">inputs and js.pptx · Slides 21–23</p></article>
+<article class="lesson"><h3>Functions and arrows</h3><p>A function groups reusable instructions. Define parameters at declaration and pass arguments at the call. Local variables are visible within their function. An arrow function is another syntax for a function expression. The lecture illustrates both function declarations and arrows.</p><pre><code>function greet(name) { return &#39;Hello &#39; + name; }
+const shout = (name) =&gt; &#39;Hello &#39; + name + &#39;!&#39;;
+console.log(greet(&#39;Ana&#39;));</code></pre><p class="source">inputs and js.pptx · Slides 24–26</p></article>
+<article class="lesson"><h3>DOM selection and updates</h3><p>The DOM represents the rendered document structure as objects JavaScript can access. getElementById finds one element by ID. getElementsByClassName and getElementsByTagName return collections. You can change contents, attributes, and CSS properties. Clarification: for plain user-provided text use textContent. Use innerHTML only for trusted markup because it is interpreted as HTML.</p><pre><code>const result = document.getElementById(&#39;result&#39;);
+result.textContent = &#39;Saved&#39;;
+result.style.color = &#39;green&#39;;</code></pre><p class="source">inputs and js.pptx · Slides 27–29</p></article></section>
+<section class="lecture" id="lecture-5"><h2>Backend development</h2>
+<article class="lesson"><h3>Backend and database setup</h3><p>The backend handles work such as processing requests and reading or writing data. SQLModel uses Python type annotations and builds on Pydantic and SQLAlchemy. create_engine() configures a connection from a URL. The deck shows a SQLite file URL and a PostgreSQL URL with host, port, database, and credentials. Import registered table models before creating tables (clarification).</p><pre><code>from sqlmodel import SQLModel, create_engine
+engine = create_engine(&#39;sqlite:///database.db&#39;)
+# Import the table models before running this:
+SQLModel.metadata.create_all(engine)</code></pre><p class="source">intro to backend.pptx · Slides 1–7</p></article>
+<article class="lesson"><h3>Raw SQL in a session</h3><p>The raw-query slide shows a SQLModel Session executing SQLAlchemy text() statements to create a table and insert an employee. This lets you use SQL syntax directly. In the ORM examples that follow, you work with typed objects instead. Clarification: bind input through parameters when incorporating values from outside the program.</p><pre><code>from sqlalchemy import text
+with Session(engine) as session:
+    statement = text(&#39;INSERT INTO employee (empid, name, dept) VALUES (:id, :name, :dept)&#39;)
+    session.exec(statement, params={&#39;id&#39;: 1, &#39;name&#39;: &#39;Clark&#39;, &#39;dept&#39;: &#39;Sales&#39;})
+    session.commit()</code></pre><p class="source">intro to backend.pptx · Slides 7</p></article>
+<article class="lesson"><h3>ORM and models</h3><p>Object-relational mapping translates between application objects and relational tables. SQLModel uses a table=True class as a table model, with typed fields and key definitions. An instance can represent an employee row. The mapping reduces repetitive conversion between SQL results and Python objects. Clarification: database-specific behavior can still matter when changing databases.</p><pre><code>from sqlmodel import Field, SQLModel
+class Employee(SQLModel, table=True):
+    empid: int | None = Field(default=None, primary_key=True)
+    name: str
+    age: int | None = None</code></pre><p class="source">intro to backend.pptx · Slides 8–9, 21</p></article>
+<article class="lesson"><h3>Session and CRUD</h3><p>Use a Session to work with the database through an engine. Add a new object and commit for Create. Read using select(), where(), session.exec(), first(), all(), or session.get() by primary key. Update by finding and changing an object, then committing. Delete by finding it, calling session.delete(), and committing. The example below uses empid consistently with the model in slide 9 and checks for a missing row.</p><pre><code>with Session(engine) as session:
+    employee = session.get(Employee, 1)
+    if employee is not None:
+        employee.age = 21  # update
+        session.add(employee)
+        session.commit()</code></pre><p class="source">intro to backend.pptx · Slides 10–15</p></article>
+<article class="lesson"><h3>Foreign keys and joins</h3><p>A foreign key such as employee.dept referencing department.id represents a relationship. A join can return employee and department fields in one result. In the lecture, selecting both table models and joining Department lets you filter on the department’s name.</p><pre><code>statement = (select(Employee, Department)
+             .join(Department)
+             .where(Department.name == &#39;IT&#39;))
+rows = session.exec(statement).all()</code></pre><p class="source">intro to backend.pptx · Slides 16–18</p></article>
+<article class="lesson"><h3>Backend file organization</h3><p>The lecture separates application code into database.py for the engine and table creation, models.py for table definitions, and app.py for the entry point or app logic. This organization keeps data definitions and connection details easy to find and supports reuse. Ensure the model definitions are registered before creating tables.</p><pre><code># app.py
+from database import create_db_and_tables
+from models import Employee
+if __name__ == &#39;__main__&#39;:
+    create_db_and_tables()</code></pre><p class="source">intro to backend.pptx · Slides 19–22</p></article></section>
+<section class="lecture" id="lecture-6"><h2>APIs and HTTP</h2>
+<article class="lesson"><h3>Client, server, and API</h3><p>An API defines how software components communicate. In the lecture example, a weather app requests data from a server, which processes the request and responds. Postman can send requests and inspect responses. PokéAPI is the deck’s public API example.</p><p class="source">api.pptx · Slides 1–3, 6–7</p></article>
+<article class="lesson"><h3>API communication styles</h3><p>SOAP exchanges XML messages. RPC invokes a named remote procedure. WebSocket supports an ongoing two-way connection where either side can send messages. REST organizes requests around resources and uses HTTP methods in the lecture examples. Clarification: WebSocket can carry formats besides JSON.</p><p class="source">api.pptx · Slides 4–5</p></article>
+<article class="lesson"><h3>REST and endpoints</h3><p>REST stands for Representational State Transfer. A resource is an entity such as a user or an order. In practice an endpoint is addressed through a method and path such as GET /users/123. A stateless request carries the context needed to handle it without relying on earlier requests. Clarification: the server can still store resource data, such as users and orders.</p><p class="source">api.pptx · Slides 5, 8</p></article>
+<article class="lesson"><h3>GET and POST</h3><p>GET retrieves data, such as GET /users. POST submits data for processing, commonly to create a resource. POST /users can carry a JSON representation with the fields for a new user. Clarification: POST can trigger other processing besides creation, and retrying a create request can duplicate the effect unless the API handles duplicate submissions.</p><p class="source">api.pptx · Slides 9–11</p></article>
+<article class="lesson"><h3>PUT, PATCH, and DELETE</h3><p>The slides use PUT for updating or replacing an existing resource and mention PATCH as a method that carries a body. Clarification: PUT typically sends the intended full replacement while PATCH applies a partial change. DELETE requests removal. Example: PATCH /users/123 could send just a new email.</p><p class="source">api.pptx · Slides 9–11</p></article>
+<article class="lesson"><h3>Request headers and body</h3><p>A request includes a method and target, headers, and sometimes a body. Content-Type describes the body format. Accept states which response formats the client prefers. Authorization carries credentials. A request body supplies input such as a new user’s fields.</p><pre><code>POST /users HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Accept: application/json
+
+{&quot;name&quot;:&quot;Ana&quot;}</code></pre><p class="source">api.pptx · Slides 8–12</p></article>
+<article class="lesson"><h3>Responses and status codes</h3><p>A response contains a status, headers, and an optional body. 200 means success, 201 means created, and 204 means success without a body. 400 signals an invalid request, 401 missing or invalid authentication (clarification of the label Unauthorized), 404 a missing resource, and 500 an unexpected server error.</p><pre><code>HTTP/1.1 201 Created
+Content-Type: application/json
+
+{&quot;id&quot;:123,&quot;name&quot;:&quot;Ana&quot;}</code></pre><p class="source">api.pptx · Slides 12–13</p></article>
+<article class="lesson"><h3>FastAPI and startup</h3><p>FastAPI builds Python APIs and uses type hints. A route decorator such as @app.get(&#39;/&#39;) associates requests with a handler. Uvicorn serves the ASGI app. The lecture starts it using uvicorn test:app --reload in development. A lifespan context runs initialization before yield and cleanup afterward. The deck also shows the older startup event approach.</p><pre><code>from fastapi import FastAPI
+app = FastAPI()
+
+@app.get(&#39;/&#39;)
+async def root():
+    return {&#39;message&#39;: &#39;Hello World&#39;}</code></pre><p class="source">api.pptx · Slides 14–17</p></article>
+<article class="lesson"><h3>Path parameters and bodies</h3><p>Path parameters select a resource using part of a URL. A typed model parameter can receive a JSON request body. The slide’s create handler adds the employee, commits, and refreshes the object to get database-populated values. Clarification: an id: int annotation lets FastAPI parse the path value as an integer.</p><pre><code>@app.get(&#39;/employee/{id}&#39;)
+def read_employee(id: int):
+    with Session(engine) as session:
+        return session.get(Employee, id)</code></pre><p class="source">api.pptx · Slides 18–19</p></article></section>
+<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;margin:.5rem 0 1rem"><caption style="text-align:left;font-weight:700">HTTP methods for a user resource</caption><thead><tr><th scope="col" style="text-align:left;padding:.4rem;border-bottom:2px solid var(--accent)">Task</th><th scope="col" style="text-align:left;padding:.4rem;border-bottom:2px solid var(--accent)">Request</th><th scope="col" style="text-align:left;padding:.4rem;border-bottom:2px solid var(--accent)">What to expect</th></tr></thead><tbody><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Retrieve a user</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">GET /users/7</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">200 with data or 404 if missing</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Create a user</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">POST /users</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">201 when created</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Replace a user</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">PUT /users/7</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Send the intended replacement</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Edit the email</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">PATCH /users/7</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Send the partial change</td></tr><tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">Remove a user</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">DELETE /users/7</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">204 if successful with no body</td></tr></tbody></table></div><section class="lecture" id="lecture-7"><h2>Routing, browser requests, and security</h2>
+<article class="lesson"><h3>FastAPI APIRouter</h3><p>APIRouter groups related endpoints in separate modules. A prefix applies a shared path to the group&#39;s routes. Tags organize documentation, and shared dependencies can apply common behavior. The main app includes the group with app.include_router().</p><pre><code>router = APIRouter(prefix=&#39;/employee&#39;, tags=[&#39;employee&#39;])
+app.include_router(router)</code></pre><p class="source">intro to security.pptx · Slides 1–4</p></article>
+<article class="lesson"><h3>Encryption vs. hashing</h3><p>Encryption turns plaintext into ciphertext that can be decrypted with the appropriate key. Use it to protect data at rest or in transit when authorized recipients need the original. Hashing produces a digest that can be recomputed for comparison. Clarification: hashes can collide, and checking for malicious changes requires a trusted expected digest or authenticated verification.</p><p class="source">intro to security.pptx · Slides 5–7</p></article>
+<article class="lesson"><h3>Password verification</h3><p>The slide demonstrates comparing a hash during login. Clarification: its raw SHA-256 snippet teaches digest comparison. Real password storage uses a dedicated password hashing library and a unique salt, for example with Argon2id. Use the library’s verify function to check the password against the stored verifier.</p><p class="source">intro to security.pptx · Slides 5–7</p></article>
+<article class="lesson"><h3>DDoS and rate limiting</h3><p>A distributed denial of service overwhelms a service from many sources so legitimate users experience slowdowns or loss of access. Rate limiting caps requests within a time window, as in the slide’s route capped at two requests per second per client address. Clarification: exceeding a limit commonly yields 429 Too Many Requests. A distributed surge can still overwhelm a service even if each client stays below its cap.</p><p class="source">intro to security.pptx · Slides 8–9</p></article>
+<article class="lesson"><h3>Axios GET and POST</h3><p>Axios is a promise-based HTTP client for browsers and Node.js. Use axios.get(url) to retrieve a resource and axios.post(url, data) to send a payload. In an async function, await the promise and read response.data. Use try/catch to handle errors. This lecture-style sample is displayed for study.</p><pre><code>async function createPost(data) {
+  try {
+    const response = await axios.post(&#39;/posts&#39;, data);
+    console.log(response.data);
+  } catch (error) { console.error(error); }
+}</code></pre><p class="source">intro to security.pptx · Slides 10–12</p></article>
+<article class="lesson"><h3>CORS and origins</h3><p>Cross-Origin Resource Sharing lets a server tell browsers which origins can read cross-origin responses. An origin comprises scheme, host, and port, so localhost:3000 and localhost:8000 differ. Configure FastAPI CORSMiddleware to allow the frontend origin and required methods and headers. Clarification: some requests first send an OPTIONS preflight. Keep authentication and authorization in the API.</p><pre><code>app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[&#39;http://localhost:3000&#39;],
+    allow_methods=[&#39;GET&#39;, &#39;POST&#39;],
+    allow_headers=[&#39;Content-Type&#39;],
+)</code></pre><p class="source">intro to security.pptx · Slides 13–14</p></article></section><section class="essay" id="essay"><h2>Essay Exam Prep</h2><h3>What to explain in your own words</h3><ul><li>Describe how HTML structures content, CSS presents it, and JavaScript updates it through the DOM.</li><li>Explain box spacing and Flexbox axes using a concrete layout requirement.</li><li>Trace a user action through DOM handling, an HTTP request, a FastAPI handler, and database work in a SQLModel session.</li><li>Match each HTTP method and status to the intended behavior. Separate headers, path parameters, and JSON bodies.</li><li>Identify the security goal before choosing encryption, hashing, rate limiting, or a CORS rule.</li></ul><h3>Practice questions and answer outlines</h3><details><summary>Design a responsive registration interface and explain what happens from clicking Submit to showing a success message.</summary><ol><li>Name accessible input types and explain how a Flexbox layout wraps.</li><li>Capture values in JavaScript and POST JSON to an endpoint. Mention Content-Type.</li><li>Explain JSON body parsing, persisting the record with a SQLModel Session, and a 201 response. Update the DOM using textContent.</li></ol></details>
+<details><summary>Design employee endpoints for reading, creating, changing one field, and deleting. Explain what happens when a record is missing.</summary><ol><li>Give method and paths for each action. Distinguish path IDs from bodies.</li><li>Connect handler actions to read, create, update, and delete and mention commit for writes.</li><li>Give suitable statuses such as 200, 201, 204, and 404. Explain stateless requests.</li></ol></details>
+<details><summary>A login API works in Postman but fails in a browser on another origin. The team also needs to protect passwords and service availability.</summary><ol><li>Explain browser CORS enforcement and allowing the frontend’s exact origin.</li><li>Use a dedicated salted password verifier and explain the role of encryption in transit.</li><li>Explain rate limiting and what a distributed surge can still do.</li></ol></details></section></div></div>
+</main>
+
+</body>
+</html>

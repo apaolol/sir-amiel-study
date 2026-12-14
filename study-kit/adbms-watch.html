@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" data-subject="adbms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADBMS Apple Watch cards</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #101616;
+  --chip: #172222;
+  --edge: #9cc9bd;
+  --frame: #8ecbb5;
+  --card: #102c29;
+  --accent: #baf5df;
+  --body: #f2fff8;
+  --code: #091e1c;
+  --soft: #c2d4cf;
+}
+:root[data-subject="webdev"] {
+  --page: #101721;
+  --chip: #192637;
+  --edge: #a0c9ed;
+  --frame: #8ebde7;
+  --card: #112b41;
+  --accent: #c4e7ff;
+  --body: #f3faff;
+  --code: #0a1e30;
+  --soft: #c3d6e9;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-padding-top: .5rem }
+body {
+  margin: 0;
+  padding: 1rem;
+  color: var(--body);
+  background: var(--page);
+  font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+main { width: min(100%, 58rem); margin: 0 auto }
+header { margin-block: 1.5rem 2rem }
+h1 { margin: .35rem 0 .45rem; font: 700 clamp(2rem, 7vw, 3.5rem)/1.05 system-ui; letter-spacing: -.05em }
+p { margin-top: 0 }
+a { color: var(--accent); text-underline-offset: .2em }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+small, .hint { color: var(--soft) }
+.hint { max-width: 58ch; margin-bottom: .85rem }
+.index { max-width: 42rem; padding: .6rem .85rem; border: 1px solid var(--frame); border-radius: .6rem }
+.index summary { cursor: pointer; font-weight: 650 }
+.index ol { columns: 2; margin: .7rem 0 0; padding-left: 1.7rem }
+.index li { break-inside: avoid; margin-bottom: .35rem }
+.card-page {
+  max-width: 368px;
+  margin: 0 auto 2.25rem;
+  break-inside: avoid;
+}
+.capture {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: auto;
+  aspect-ratio: 368 / 448;
+  width: 100%;
+  color: var(--body);
+  background: var(--card);
+  border-radius: 13% / 10.68%;
+  overflow: hidden;
+}
+.capture::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border: max(1px, .38cqw) solid var(--frame);
+  border-radius: 13cqw;
+  z-index: 1;
+}
+.card-content {
+  position: absolute;
+  inset: 9cqw 8.5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3cqw;
+}
+.capture h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 8.7cqw;
+  line-height: 1.03;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.recall {
+  padding: 0 0 0 4.8cqw;
+  margin: 0;
+  font-size: 6.3cqw;
+  font-weight: 620;
+  line-height: 1.16;
+}
+.recall li+li { margin-top: .75cqw }
+.recall li::marker { color: var(--accent) }
+.capture pre {
+  margin: 0;
+  padding: 2.4cqw 2.3cqw;
+  border-left: .65cqw solid var(--frame);
+  border-radius: .9cqw;
+  background: var(--code);
+  color: var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 5.35cqw/1.18 ui-monospace, Consolas, "Courier New", monospace;
+}
+.capture code { font: inherit }
+.card-content:has(table) .recall,
+.card-content:has(.flow) .recall,
+.card-content:has(.star) .recall { font-size: 5.45cqw }
+.capture table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 5.25cqw;
+  line-height: 1.13;
+}
+.capture tr > * {
+  padding: 1.5cqw 1.3cqw;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #628e82;
+  overflow-wrap: anywhere;
+}
+.capture tr > :first-child { min-width: 17cqw }
+.capture thead { background: var(--code); color: var(--accent) }
+.capture tbody th { color: var(--accent); font-weight: 650 }
+.capture tbody tr:nth-child(even) { background: rgba(0,0,0,.14) }
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 3.2cqw;
+  font-size: 5.25cqw;
+  line-height: 1.08;
+}
+.flow li {
+  position: relative;
+  border-left: .8cqw solid var(--frame);
+  border-radius: 1cqw;
+  padding: 1.1cqw 2cqw;
+  background: var(--code);
+}
+.flow li:not(:last-child)::after {
+  content: "↓";
+  color: var(--accent);
+  position: absolute;
+  left: 3cqw;
+  bottom: -3.55cqw;
+  line-height: 3.8cqw;
+  font-size: 4.8cqw;
+}
+.flow strong, .flow span { display: block }
+.flow strong { color: var(--accent); margin-bottom: .4cqw }
+.relationships li:not(:last-child)::after { content: none }
+.star {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr 1fr;
+  grid-template-areas: ". north ." "left fact right" ". south .";
+  align-items: center;
+  justify-items: stretch;
+  gap: 4.7cqw 3.8cqw;
+  font-size: 5.05cqw;
+  line-height: 1.05;
+  text-align: center;
+}
+.star > * {
+  position: relative;
+  padding: 2.25cqw 0;
+  color: var(--accent);
+  border-radius: 1cqw;
+  border: 1px solid var(--frame);
+  background: var(--code);
+}
+.star strong { grid-area: fact; background: var(--frame); color: var(--code) }
+.star .north { grid-area: north }
+.star .south { grid-area: south }
+.star .left { grid-area: left }
+.star .right { grid-area: right }
+.star span::after {
+  content: "";
+  position: absolute;
+  display: block;
+  background: var(--frame);
+}
+.star .north::after, .star .south::after {
+  width: 1px; height: 4.7cqw; left: 50%;
+}
+.star .north::after { top: 100% }
+.star .south::after { bottom: 100% }
+.star .left::after, .star .right::after {
+  width: 3.8cqw; height: 1px; top: 50%;
+}
+.star .left::after { left: 100% }
+.star .right::after { right: 100% }
+.card-meta {
+  margin-top: .65rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .45rem;
+  line-height: 1.3;
+  align-items: start;
+}
+.card-meta p { margin: 0 }
+.card-meta nav { display: flex; gap: .65rem; font-size: .83rem }
+@media (max-width: 430px) {
+  .index ol { columns: 1 }
+}
+@page { size: 368px 448px; margin: 0 }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  body { margin: 0; padding: 0 }
+  main { max-width: none }
+  header, .card-meta { display: none }
+  .card-page { margin: 0; width: 368px; break-after: page }
+  .card-page:last-child { break-after: auto }
+  .capture { height: 448px; outline: none }
+}
+</style>
+</head>
+<body>
+<main id="top">
+<header><a href="adbms-reviewer.html">Back to reviewer</a><h1>ADBMS Apple Watch cards</h1><p class="hint">Screenshot each bordered card for your Apple Watch photo album.</p><details class="index"><summary>Jump to a card (25)</summary><ol><li><a href="#card-01">OLTP vs. OLAP</a></li>
+<li><a href="#card-02">Warehousing</a></li>
+<li><a href="#card-03">ETL pipeline</a></li>
+<li><a href="#card-04">Warehouse layers</a></li>
+<li><a href="#card-05">Operational sales</a></li>
+<li><a href="#card-06">Warehouse sales</a></li>
+<li><a href="#card-07">Batch vs. stream</a></li>
+<li><a href="#card-08">Parquet</a></li>
+<li><a href="#card-09">Parquet vs. CSV</a></li>
+<li><a href="#card-10">CSV vs. Parquet test</a></li>
+<li><a href="#card-11">CSV → Parquet</a></li>
+<li><a href="#card-12">DuckDB queries</a></li>
+<li><a href="#card-13">DuckDB storage</a></li>
+<li><a href="#card-14">Auto-increment only</a></li>
+<li><a href="#card-15">UUID only</a></li>
+<li><a href="#card-16">UUIDv4 vs. UUIDv7</a></li>
+<li><a href="#card-17">Hybrid IDs</a></li>
+<li><a href="#card-18">BIGINT vs. UUID</a></li>
+<li><a href="#card-19">Same user, three IDs</a></li>
+<li><a href="#card-20">DISTINCT</a></li>
+<li><a href="#card-21">SPLIT_PART</a></li>
+<li><a href="#card-22">TRIM</a></li>
+<li><a href="#card-23">CONCAT</a></li>
+<li><a href="#card-24">NULL and IS NULL</a></li>
+<li><a href="#card-25">COALESCE</a></li></ol></details></header>
+<article class="card-page" id="card-01" aria-labelledby="card-01-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-01-title">OLTP vs. OLAP</h2>
+<table aria-label="OLTP and OLAP comparison"><thead><tr><th scope="col"></th><th scope="col">OLTP</th><th scope="col">OLAP</th></tr></thead><tbody><tr><th scope="row">Goal</th><td>Daily transactions</td><td>Historical analysis</td></tr><tr><th scope="row">Pattern</th><td>Small reads/writes</td><td>Large aggregates</td></tr><tr><th scope="row">Layout</th><td>Usually rows</td><td>Usually columns</td></tr></tbody></table><ul class="recall"><li>Checkout → OLTP. Sales trends → OLAP.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>01 / 25 · 6 etl.pptx · Slides 1–6</small></p><nav aria-label="Card 1 navigation"><a href="#card-02">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-02" aria-labelledby="card-02-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-02-title">Warehousing</h2>
+<ol class="flow" aria-label="Data warehouse staging diagram"><li><strong>Source</strong><span>Orders + payments</span></li><li><strong>Staging</strong><span>Clean and align fields</span></li><li><strong>Warehouse</strong><span>Curated data for reporting</span></li></ol><ul class="recall"><li>Stage raw data before publishing clean data for analysts.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>02 / 25 · 6 etl.pptx · Slides 7, 10–15</small></p><nav aria-label="Card 2 navigation"><a href="#card-01">Previous</a><a href="#card-03">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-03" aria-labelledby="card-03-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-03-title">ETL pipeline</h2>
+<ol class="flow" aria-label="ETL pipeline"><li><strong>Extract</strong><span>Read records from a CSV</span></li><li><strong>Transform</strong><span>Trim names, validate values</span></li><li><strong>Load</strong><span>Insert into clean_sales</span></li></ol><ul class="recall"><li>Example: load clean sales into a warehouse table.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>03 / 25 · 6 etl.pptx · Slides 7–12, 14</small></p><nav aria-label="Card 3 navigation"><a href="#card-02">Previous</a><a href="#card-04">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-04" aria-labelledby="card-04-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-04-title">Warehouse layers</h2>
+<ol class="flow" aria-label="Bronze, silver and gold pipeline from slide 13"><li><strong>Sources</strong><span>CRM, line-of-business, ERP</span></li><li><strong>Bronze</strong><span>Ingest raw data</span></li><li><strong>Silver</strong><span>Filter, clean, enrich</span></li><li><strong>Gold</strong><span>Publish business-level data</span></li><li><strong>Use</strong><span>BI, reporting, analytics</span></li></ol>
+</div></section>
+<footer class="card-meta"><p><small>04 / 25 · 6 etl.pptx · Slides 13</small></p><nav aria-label="Card 4 navigation"><a href="#card-03">Previous</a><a href="#card-05">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-05" aria-labelledby="card-05-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-05-title">Operational sales</h2>
+<ol class="flow relationships" aria-label="Operational order schema from slide 15"><li><strong>Order line → order</strong><span>Join on order_id</span></li><li><strong>Order → lookups</strong><span>Customer, branch, payment</span></li><li><strong>Order line → product</strong><span>Join on product_id</span></li></ol><ul class="recall"><li>Order lines carry product, quantity, unit price, and total.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>05 / 25 · 6 etl.pptx · Slide 15</small></p><nav aria-label="Card 5 navigation"><a href="#card-04">Previous</a><a href="#card-06">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-06" aria-labelledby="card-06-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-06-title">Warehouse sales</h2>
+<div class="star" role="img" aria-label="Fact sales links to customers, branch, product, and payment"><span class="north">Customers</span><span class="left">Branch</span><strong>Fact sales</strong><span class="right">Product</span><span class="south">Payment</span></div><ul class="recall"><li>Fact measures: quantity, unit price, total sales.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>06 / 25 · 6 etl.pptx · Slide 15</small></p><nav aria-label="Card 6 navigation"><a href="#card-05">Previous</a><a href="#card-07">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-07" aria-labelledby="card-07-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-07-title">Batch vs. stream</h2>
+<table aria-label="Batch and streaming comparison"><thead><tr><th scope="col"></th><th scope="col">Batch</th><th scope="col">Streaming</th></tr></thead><tbody><tr><th scope="row">When</th><td>Scheduled groups</td><td>Events as they arrive</td></tr><tr><th scope="row">Trade-off</th><td>Delay is fine</td><td>Fresh data matters</td></tr><tr><th scope="row">Example</th><td>Nightly sales report</td><td>Live inventory</td></tr></tbody></table>
+</div></section>
+<footer class="card-meta"><p><small>07 / 25 · 6 etl.pptx · Slides 8–9</small></p><nav aria-label="Card 7 navigation"><a href="#card-06">Previous</a><a href="#card-08">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-08" aria-labelledby="card-08-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-08-title">Parquet</h2>
+<ul class="recall"><li>Columnar file format</li><li>Read needed columns</li><li>Compress similar values</li></ul><pre><code>SELECT SUM(total)
+FROM &#39;sales.parquet&#39;;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>08 / 25 · 7 PARQUET.pptx · Slides 1–3, 6</small></p><nav aria-label="Card 8 navigation"><a href="#card-07">Previous</a><a href="#card-09">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-09" aria-labelledby="card-09-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-09-title">Parquet vs. CSV</h2>
+<ul class="recall"><li>CSV stores text rows. Parquet stores typed columns.</li><li>A compatible engine can skip unused Parquet columns.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>09 / 25 · 7 PARQUET.pptx · Slides 4–5</small></p><nav aria-label="Card 9 navigation"><a href="#card-08">Previous</a><a href="#card-10">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-10" aria-labelledby="card-10-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-10-title">CSV vs. Parquet test</h2>
+<table aria-label="Slide 5 CSV and Parquet benchmark"><thead><tr><th scope="col">Metric</th><th scope="col">CSV</th><th scope="col">Parquet</th></tr></thead><tbody><tr><th scope="row">S3 size</th><td>1 TB</td><td>130 GB</td></tr><tr><th scope="row">Run time</th><td>236 sec</td><td>6.78 sec</td></tr><tr><th scope="row">Data scanned</th><td>1.15 TB</td><td>2.51 GB</td></tr><tr><th scope="row">Query cost</th><td>$5.75</td><td>$0.01</td></tr></tbody></table><ul class="recall"><li>One benchmark from the slide. Results vary by data and query.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>10 / 25 · 7 PARQUET.pptx · Slide 5</small></p><nav aria-label="Card 10 navigation"><a href="#card-09">Previous</a><a href="#card-11">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-11" aria-labelledby="card-11-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-11-title">CSV → Parquet</h2>
+<ul class="recall"><li>DuckDB reads CSV</li><li>SELECT chooses data</li><li>COPY … FORMAT PARQUET</li></ul><pre><code>COPY (
+  SELECT * FROM
+  read_csv_auto(&#39;in.csv&#39;)
+) TO &#39;out.parquet&#39;
+(FORMAT PARQUET);</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>11 / 25 · 7 PARQUET.pptx · Slides 7–8</small></p><nav aria-label="Card 11 navigation"><a href="#card-10">Previous</a><a href="#card-12">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-12" aria-labelledby="card-12-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-12-title">DuckDB queries</h2>
+<ul class="recall"><li>Run duckdb.sql()</li><li>Read CSV, JSON, Parquet</li><li>show() displays rows</li></ul><pre><code>import duckdb
+q = duckdb.sql(&#39;SELECT 42&#39;)
+q.show()
+duckdb.read_parquet(&#39;s.pq&#39;)</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>12 / 25 · 7 PARQUET.pptx · Slides 8–11</small></p><nav aria-label="Card 12 navigation"><a href="#card-11">Previous</a><a href="#card-13">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-13" aria-labelledby="card-13-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-13-title">DuckDB storage</h2>
+<ul class="recall"><li>connect(): RAM</li><li>connect(&#39;sales.duckdb&#39;): disk</li><li>Reopen the same file</li></ul><pre><code>import duckdb as d
+con = d.connect(&#39;s.duckdb&#39;)
+con.sql(&#39;SELECT * FROM sales&#39;)
+con.close()</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>13 / 25 · 7 PARQUET.pptx · Slides 12–13</small></p><nav aria-label="Card 13 navigation"><a href="#card-12">Previous</a><a href="#card-14">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-14" aria-labelledby="card-14-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-14-title">Auto-increment only</h2>
+<ul class="recall"><li>One school database assigns student IDs as it inserts rows.</li><li>Use when one primary DB coordinates writes and compact joins matter.</li><li>Separate databases can both assign 42. Merging takes coordination.</li></ul><pre><code>id BIGINT GENERATED ALWAYS
+AS IDENTITY PRIMARY KEY</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>14 / 25 · 8 uuid.pptx · Slides 1–4, 8</small></p><nav aria-label="Card 14 navigation"><a href="#card-13">Previous</a><a href="#card-15">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-15" aria-labelledby="card-15-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-15-title">UUID only</h2>
+<ul class="recall"><li>Two offline checkout apps create orders and sync later.</li><li>Generate a UUID on each device. Use it as the primary key everywhere.</li><li>Trade-off: a wider key and index.</li></ul><pre><code>id UUID PRIMARY KEY
+DEFAULT gen_random_uuid()
+-- Supply the ID on sync.</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>15 / 25 · 8 uuid.pptx · Slides 5–9</small></p><nav aria-label="Card 15 navigation"><a href="#card-14">Previous</a><a href="#card-16">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-16" aria-labelledby="card-16-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-16-title">UUIDv4 vs. UUIDv7</h2>
+<ul class="recall"><li>v4: random; new index entries can land throughout the tree.</li><li>v7: timestamp-based; new keys tend to cluster.</li></ul><pre><code>-- Random (v4)
+DEFAULT gen_random_uuid()
+-- Time-ordered (Postgres 18)
+DEFAULT uuidv7()</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>16 / 25 · 8 uuid.pptx · Slides 10–11</small></p><nav aria-label="Card 16 navigation"><a href="#card-15">Previous</a><a href="#card-17">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-17" aria-labelledby="card-17-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-17-title">Hybrid IDs</h2>
+<ul class="recall"><li>Store DB: numeric keys for joins, UUIDs for public profiles.</li><li>API finds public_id and checks permissions.</li><li>Cost: two keys, extra index.</li></ul><pre><code>id BIGINT GENERATED ALWAYS
+  AS IDENTITY PRIMARY KEY,
+public_id UUID NOT NULL
+  UNIQUE DEFAULT
+  gen_random_uuid()</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>17 / 25 · 8 uuid.pptx · Slides 8–14</small></p><nav aria-label="Card 17 navigation"><a href="#card-16">Previous</a><a href="#card-18">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-18" aria-labelledby="card-18-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-18-title">BIGINT vs. UUID</h2>
+<table aria-label="Slide 8 key comparison"><thead><tr><th scope="col"></th><th scope="col">BIGINT</th><th scope="col">UUID</th></tr></thead><tbody><tr><th scope="row">Key width</th><td>8 bytes</td><td>16 bytes</td></tr><tr><th scope="row">Generation</th><td>DB sequence</td><td>Independent</td></tr><tr><th scope="row">Index</th><td>Small; sequential</td><td>Large; v4 random</td></tr><tr><th scope="row">ID display</th><td>Easy to guess</td><td>Harder to guess</td></tr><tr><th scope="row">Merge</th><td>Coordinate IDs</td><td>Easier merges</td></tr></tbody></table>
+</div></section>
+<footer class="card-meta"><p><small>18 / 25 · 8 uuid.pptx · Slides 8–10</small></p><nav aria-label="Card 18 navigation"><a href="#card-17">Previous</a><a href="#card-19">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-19" aria-labelledby="card-19-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-19-title">Same user, three IDs</h2>
+<table aria-label="Sample identifiers across the three designs"><thead><tr><th scope="col">Design</th><th scope="col">John’s IDs</th></tr></thead><tbody><tr><th scope="row">Auto only</th><td>id = 1</td></tr><tr><th scope="row">UUID only</th><td>id = 1677f509-29a0-4d08-81cf-d3f4f049919e</td></tr><tr><th scope="row">Hybrid</th><td>id = 1, public_id = 1677f509-29a0-4d08-81cf-d3f4f049919e</td></tr></tbody></table><ul class="recall"><li>Hybrid: id for joins, public_id for API.</li></ul>
+</div></section>
+<footer class="card-meta"><p><small>19 / 25 · 8 uuid.pptx · Slides 3–9, 12–13</small></p><nav aria-label="Card 19 navigation"><a href="#card-18">Previous</a><a href="#card-20">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-20" aria-labelledby="card-20-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-20-title">DISTINCT</h2>
+<table aria-label="SQL input and output"><thead><tr><th scope="col">Input (name, city)</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row">Ana, Cebu × 2</th><td>Ana, Cebu × 1</td></tr></tbody></table><ul class="recall"><li>Unique result rows</li></ul><pre><code>SELECT DISTINCT name, city
+FROM customers;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>20 / 25 · 9 data cleaning.pptx · Slides 2</small></p><nav aria-label="Card 20 navigation"><a href="#card-19">Previous</a><a href="#card-21">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-21" aria-labelledby="card-21-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-21-title">SPLIT_PART</h2>
+<table aria-label="SQL input and output"><thead><tr><th scope="col">Input</th><th scope="col">First token</th></tr></thead><tbody><tr><th scope="row">John Michael Smith</th><td>John</td></tr></tbody></table><ul class="recall"><li>Split on a delimiter</li></ul><pre><code>SELECT SPLIT_PART(name,
+                  &#39; &#39;, 1)
+FROM customers;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>21 / 25 · 9 data cleaning.pptx · Slides 3</small></p><nav aria-label="Card 21 navigation"><a href="#card-20">Previous</a><a href="#card-22">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-22" aria-labelledby="card-22-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-22-title">TRIM</h2>
+<table aria-label="SQL input and output"><thead><tr><th scope="col">Input</th><th scope="col">Trimmed</th></tr></thead><tbody><tr><th scope="row">&#39; Mary &#39;</th><td>&#39;Mary&#39;</td></tr></tbody></table><ul class="recall"><li>Removes edge spaces</li></ul><pre><code>SELECT TRIM(name)
+FROM customers;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>22 / 25 · 9 data cleaning.pptx · Slides 4</small></p><nav aria-label="Card 22 navigation"><a href="#card-21">Previous</a><a href="#card-23">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-23" aria-labelledby="card-23-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-23-title">CONCAT</h2>
+<table aria-label="SQL input and output"><thead><tr><th scope="col">Input columns</th><th scope="col">Combined</th></tr></thead><tbody><tr><th scope="row">John + Smith</th><td>John Smith</td></tr></tbody></table><ul class="recall"><li>Combine values</li></ul><pre><code>SELECT CONCAT(first,
+              &#39; &#39;, last)
+FROM customers;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>23 / 25 · 9 data cleaning.pptx · Slides 5</small></p><nav aria-label="Card 23 navigation"><a href="#card-22">Previous</a><a href="#card-24">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-24" aria-labelledby="card-24-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-24-title">NULL and IS NULL</h2>
+<table aria-label="SQL input and output"><thead><tr><th scope="col">Email</th><th scope="col">Kept by IS NULL</th></tr></thead><tbody><tr><th scope="row">NULL</th><td>Yes</td></tr><tr><th scope="row">john@gmail.com</th><td>No</td></tr></tbody></table><ul class="recall"><li>NULL: missing value</li></ul><pre><code>SELECT name FROM customers
+WHERE email IS NULL;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>24 / 25 · 9 data cleaning.pptx · Slides 6</small></p><nav aria-label="Card 24 navigation"><a href="#card-23">Previous</a><a href="#card-25">Next</a><a href="#top">Index</a></nav></footer>
+</article>
+<article class="card-page" id="card-25" aria-labelledby="card-25-title">
+<section class="capture"><div class="card-content">
+<h2 id="card-25-title">COALESCE</h2>
+<table aria-label="SQL input and output"><thead><tr><th scope="col">Email</th><th scope="col">Display value</th></tr></thead><tbody><tr><th scope="row">NULL</th><td>No Email</td></tr><tr><th scope="row">john@gmail.com</th><td>john@gmail.com</td></tr></tbody></table><ul class="recall"><li>First non-NULL value</li></ul><pre><code>SELECT COALESCE(email,
+                &#39;No Email&#39;)
+FROM customers;</code></pre>
+</div></section>
+<footer class="card-meta"><p><small>25 / 25 · 9 data cleaning.pptx · Slides 6–7</small></p><nav aria-label="Card 25 navigation"><a href="#card-24">Previous</a><a href="#top">Index</a></nav></footer>
+</article>
+</main>
+</body>
+</html>

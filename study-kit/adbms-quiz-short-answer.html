@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" data-subject="adbms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADBMS short-answer quiz</title>
+<style>
+:root{color-scheme:light;--ink:#182527;--muted:#475f60;--accent:#24594f;--line:#d9e3dd;--paper:#fffefa;--wash:#edf2ed;--surface:#fff;--code:#17282b}
+:root[data-subject="webdev"]{--accent:#284f79;--line:#dbe4ee;--wash:#eef3f9;--paper:#fbfdff}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #957117;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin-block-start:0}
+h1,h2,h3{line-height:1.15}
+h1{font:clamp(2.45rem,7vw,4.8rem)/.99 Georgia,serif;letter-spacing:-.055em;margin-bottom:.7rem}
+h2{font:clamp(1.65rem,4vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin-bottom:.7rem}
+h3{font-size:1.1rem;margin-bottom:.5rem}
+.masthead{border-bottom:1px solid var(--line);background:var(--wash)}
+.mast-inner,.wrap{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+.mast-inner{min-height:3.7rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.55rem}
+.brand{font-weight:750;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{padding:.22rem .55rem;border-radius:.35rem;text-decoration:none;font-size:.9rem}
+nav a[aria-current=page]{background:var(--accent);color:#fff}
+.hero{margin:2.3rem 0 1.6rem}
+.hero p{color:var(--muted);max-width:70ch;margin:0}
+.wrap{padding-bottom:3rem}
+.source{font-size:.83rem;color:var(--muted);margin:0}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700}
+details ol{margin:.55rem 0 0;padding-left:1.35rem}
+.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem);border-radius:.8rem}
+.quiz-wrap{max-width:920px}
+.quiz-topline,.controls,.watch-options{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.quiz-topline{justify-content:space-between;margin-bottom:.75rem}
+.controls{margin-top:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid #859999;border-radius:.45rem;padding:.42rem .75rem;min-height:2.5rem}
+button{cursor:pointer;font-weight:650}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover{box-shadow:0 0 0 2px var(--line)}
+textarea{width:100%;resize:vertical;min-height:10rem;font:inherit;padding:.75rem;border:1px solid #859999;border-radius:.45rem;background:var(--paper);color:var(--ink)}
+.answer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1rem}
+.answer-grid label{font-weight:700}
+.answer-grid textarea{margin-top:.35rem}
+.answer-panel{background:var(--wash);border-radius:.6rem;padding:1rem}
+.answer-panel ul{padding-left:1.2rem;margin:.4rem 0 .7rem}
+.judgement{border:0;padding:0;margin:1rem 0 0}
+.judgement legend{font-weight:700}
+small,.hint{color:var(--muted)}
+@media(max-width:700px){.review-grid,.watch-grid,.answer-grid{grid-template-columns:1fr}.contents{position:static}.mast-inner{justify-content:flex-start}.hero{margin-top:1.55rem}}
+
+
+textarea{font-size:1rem}
+#entry-label,.strong-label{display:block;font-weight:700}
+#entry{margin-top:.35rem;min-height:9rem}
+.quiz-fields{display:grid;gap:1rem;margin-top:1rem}
+.side-by-side .quiz-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.answer-panel p{margin:.5rem 0}
+.answer-panel p.source{margin-bottom:0}
+#progress{width:100%;display:block;height:.65rem;accent-color:var(--accent);margin-bottom:1rem}
+.status:not(:empty){font-weight:650;margin:.5rem 0;color:var(--accent)}
+.status:empty{display:none}
+#draft-controls{margin-top:1rem}
+#draft-controls label{display:block;font-weight:700;margin-bottom:.4rem}
+#jump{width:100%;min-width:0}
+#item button,#done button{min-height:44px}
+#export-panel{margin-top:1rem}
+#export-text{margin-top:.45rem}
+.offline-topic{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.offline-item{padding:.8rem 0}
+.offline-item>label{display:block;margin-top:.65rem;font-weight:650}
+.offline-item textarea{margin:.35rem 0;min-height:5rem}
+@media(max-width:620px){.side-by-side .quiz-fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-inner"><a class="brand" href="adbms-reviewer.html">ADBMS</a><nav aria-label="Study kit"><a href="adbms-reviewer.html">Reviewer</a><a href="adbms-watch.html">Watch cards</a><a href="adbms-quiz-short-answer.html" aria-current="page">Short-answer quiz</a><a href="adbms-quiz.html">Essay quiz</a><a href="webdev-quiz-short-answer.html">Web Development short-answer quiz</a></nav></div></header>
+<main class="wrap quiz-wrap"><header class="hero"><h1>ADBMS short-answer quiz</h1><p>34 short-answer questions in lecture order. Finish your answers, then self-check or copy them into chat.</p></header>
+<section id="offline-quiz" class="panel"><h2>Quiz questions</h2><p>Open a question to type your answer and reveal the model answer. Open the file in a browser with JavaScript for automatic self-check totals and copying all answers together.</p>
+<section class="offline-topic"><h3>OLTP and OLAP</h3>
+<details class="offline-item"><summary>1. What kind of work is OLTP designed to handle?</summary><label for="offline-1">Your answer</label><textarea id="offline-1" rows="3"></textarea><details><summary>Reveal answer</summary><p>OLTP stands for Online Transaction Processing. It handles many short day-to-day transactions, such as creating an order or updating inventory.</p><p class="source">6 etl.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>2. Why does row-based storage suit many OLTP writes?</summary><label for="offline-2">Your answer</label><textarea id="offline-2" rows="3"></textarea><details><summary>Reveal answer</summary><p>The fields of a record are stored together, which suits inserts and updates that touch one or a few complete rows.</p><p class="source">6 etl.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>3. What kind of work is OLAP designed to handle?</summary><label for="offline-3">Your answer</label><textarea id="offline-3" rows="3"></textarea><details><summary>Reveal answer</summary><p>OLAP stands for Online Analytical Processing. It supports read-heavy queries that scan and aggregate large amounts of historical data.</p><p class="source">6 etl.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>4. Why does column-based storage suit many OLAP queries?</summary><label for="offline-4">Your answer</label><textarea id="offline-4" rows="3"></textarea><details><summary>Reveal answer</summary><p>An engine can read the columns used in a query and skip unrelated columns. For example, summing sales may only need the total column.</p><p class="source">6 etl.pptx · Slides 1–6</p></details></details>
+</section>
+<section class="offline-topic"><h3>Data warehouses and ETL</h3>
+<details class="offline-item"><summary>5. What is a data warehouse?</summary><label for="offline-5">Your answer</label><textarea id="offline-5" rows="3"></textarea><details><summary>Reveal answer</summary><p>A data warehouse integrates data from sources such as operational systems and stores curated data for reporting and analysis.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>6. What happens during the extract step of ETL?</summary><label for="offline-6">Your answer</label><textarea id="offline-6" rows="3"></textarea><details><summary>Reveal answer</summary><p>Extract collects records from source systems such as databases, files, or applications.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>7. What happens during the transform step of ETL?</summary><label for="offline-7">Your answer</label><textarea id="offline-7" rows="3"></textarea><details><summary>Reveal answer</summary><p>Transform prepares data for the target, for example by standardizing dates, validating IDs, or cleaning names.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>8. What happens during the load step of ETL?</summary><label for="offline-8">Your answer</label><textarea id="offline-8" rows="3"></textarea><details><summary>Reveal answer</summary><p>Load writes the prepared data to the target repository, such as a data warehouse.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>9. What is the purpose of a staging area?</summary><label for="offline-9">Your answer</label><textarea id="offline-9" rows="3"></textarea><details><summary>Reveal answer</summary><p>Staging is the working area between source systems and the published data, where raw records can be held and prepared.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>10. What data belongs in the Bronze layer?</summary><label for="offline-10">Your answer</label><textarea id="offline-10" rows="3"></textarea><details><summary>Reveal answer</summary><p>Bronze holds raw ingested source data.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>11. What data belongs in the Silver layer?</summary><label for="offline-11">Your answer</label><textarea id="offline-11" rows="3"></textarea><details><summary>Reveal answer</summary><p>Silver holds data that has been filtered, cleaned, or enriched.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>12. What data belongs in the Gold layer?</summary><label for="offline-12">Your answer</label><textarea id="offline-12" rows="3"></textarea><details><summary>Reveal answer</summary><p>Gold holds business-ready data for reporting or analytics, such as regional sales totals.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+<details class="offline-item"><summary>13. How does batch processing differ from streaming?</summary><label for="offline-13">Your answer</label><textarea id="offline-13" rows="3"></textarea><details><summary>Reveal answer</summary><p>Batch processes groups of records on a schedule. Streaming processes incoming events continuously when fresher results matter.</p><p class="source">6 etl.pptx · Slides 7–15</p></details></details>
+</section>
+<section class="offline-topic"><h3>Parquet and DuckDB</h3>
+<details class="offline-item"><summary>14. How does Parquet organize values differently from CSV?</summary><label for="offline-14">Your answer</label><textarea id="offline-14" rows="3"></textarea><details><summary>Reveal answer</summary><p>CSV is plain text arranged in rows. Parquet is a typed, column-oriented file format.</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+<details class="offline-item"><summary>15. Why can a query reading one column scan less data in Parquet than in CSV?</summary><label for="offline-15">Your answer</label><textarea id="offline-15" rows="3"></textarea><details><summary>Reveal answer</summary><p>The engine can read the needed Parquet column and skip other columns. With CSV it typically reads through the rows to parse the selected field.</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+<details class="offline-item"><summary>16. How does run-length encoding represent repeated values?</summary><label for="offline-16">Your answer</label><textarea id="offline-16" rows="3"></textarea><details><summary>Reveal answer</summary><p>It represents a run using a value and a count, such as four consecutive A values represented as A × 4.</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+<details class="offline-item"><summary>17. How does compression reduce the work of an analytical scan?</summary><label for="offline-17">Your answer</label><textarea id="offline-17" rows="3"></textarea><details><summary>Reveal answer</summary><p>A codec reduces the bytes stored on disk. A scan can transfer fewer bytes, though it has to decode or decompress the data.</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+<details class="offline-item"><summary>18. What role does DuckDB play when querying a Parquet file?</summary><label for="offline-18">Your answer</label><textarea id="offline-18" rows="3"></textarea><details><summary>Reveal answer</summary><p>DuckDB is an embedded analytical SQL database engine that can query Parquet directly, for example SELECT SUM(total) FROM &#x27;sales.parquet&#x27;.</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+<details class="offline-item"><summary>19. Which DuckDB SQL command exports query results to a Parquet file?</summary><label for="offline-19">Your answer</label><textarea id="offline-19" rows="3"></textarea><details><summary>Reveal answer</summary><p>COPY (SELECT * FROM read_csv_auto(&#x27;input.csv&#x27;)) TO &#x27;output.parquet&#x27; (FORMAT PARQUET);</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+<details class="offline-item"><summary>20. How can a DuckDB database survive closing the connection?</summary><label for="offline-20">Your answer</label><textarea id="offline-20" rows="3"></textarea><details><summary>Reveal answer</summary><p>Open a named database file, for example duckdb.connect(&#x27;sales.duckdb&#x27;), then reopen the same file to access persisted tables.</p><p class="source">7 PARQUET.pptx · Slides 1–13</p></details></details>
+</section>
+<section class="offline-topic"><h3>Database identifiers</h3>
+<details class="offline-item"><summary>21. How does a database generate an auto-increment BIGINT ID?</summary><label for="offline-21">Your answer</label><textarea id="offline-21" rows="3"></textarea><details><summary>Reveal answer</summary><p>A database-managed sequence or identity column assigns increasing IDs on insert. The sequence can have gaps.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>22. How can two offline devices generate IDs before they synchronize?</summary><label for="offline-22">Your answer</label><textarea id="offline-22" rows="3"></textarea><details><summary>Reveal answer</summary><p>Each device can generate UUIDs independently, with a very low collision probability, then sync the records later.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>23. How much larger is a UUID than a BIGINT as a stored key value?</summary><label for="offline-23">Your answer</label><textarea id="offline-23" rows="3"></textarea><details><summary>Reveal answer</summary><p>A BIGINT value uses 8 bytes. A UUID value uses 16 bytes. Each can be stored in a column and indexed as a primary key.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>24. What can happen when two separate databases merge records identified by their own sequential IDs?</summary><label for="offline-24">Your answer</label><textarea id="offline-24" rows="3"></textarea><details><summary>Reveal answer</summary><p>They may have issued the same ID to different records. Merging requires coordination, ID remapping, or another conflict-handling strategy.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>25. How does UUIDv7 differ from UUIDv4 for B-tree inserts?</summary><label for="offline-25">Your answer</label><textarea id="offline-25" rows="3"></textarea><details><summary>Reveal answer</summary><p>UUIDv4 is random and inserts can scatter across the index. UUIDv7 includes a timestamp, so keys generated around the same time tend to cluster.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>26. When does auto-increment alone make sense for a primary key?</summary><label for="offline-26">Your answer</label><textarea id="offline-26" rows="3"></textarea><details><summary>Reveal answer</summary><p>It suits a centralized system with one database coordinating inserts, where compact keys and joins are useful.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>27. When does using only a UUID primary key make sense?</summary><label for="offline-27">Your answer</label><textarea id="offline-27" rows="3"></textarea><details><summary>Reveal answer</summary><p>It suits independent writers, such as offline clients or distributed services, that need to create records before synchronizing.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+<details class="offline-item"><summary>28. What does each key do in a hybrid BIGINT and UUID design?</summary><label for="offline-28">Your answer</label><textarea id="offline-28" rows="3"></textarea><details><summary>Reveal answer</summary><p>The BIGINT primary key supports compact internal relationships. A separate unique UUID identifies public resources in the API. The API still checks permissions.</p><p class="source">8 uuid.pptx · Slides 1–14</p></details></details>
+</section>
+<section class="offline-topic"><h3>Data cleaning</h3>
+<details class="offline-item"><summary>29. What does SELECT DISTINCT name, city return?</summary><label for="offline-29">Your answer</label><textarea id="offline-29" rows="3"></textarea><details><summary>Reveal answer</summary><p>One row per unique combination of name and city in the query result. It leaves stored rows intact.</p><p class="source">9 data cleaning.pptx · Slides 2–7</p></details></details>
+<details class="offline-item"><summary>30. What does SPLIT_PART(&#x27;John Michael Smith&#x27;, &#x27; &#x27;, 1) return?</summary><label for="offline-30">Your answer</label><textarea id="offline-30" rows="3"></textarea><details><summary>Reveal answer</summary><p>It returns John. The space is the delimiter, and 1 selects the first field.</p><p class="source">9 data cleaning.pptx · Slides 2–7</p></details></details>
+<details class="offline-item"><summary>31. What does TRIM(&#x27; Mary &#x27;) return?</summary><label for="offline-31">Your answer</label><textarea id="offline-31" rows="3"></textarea><details><summary>Reveal answer</summary><p>It returns Mary by removing spaces from the beginning and end.</p><p class="source">9 data cleaning.pptx · Slides 2–7</p></details></details>
+<details class="offline-item"><summary>32. What does CONCAT(&#x27;John&#x27;, &#x27; &#x27;, &#x27;Smith&#x27;) return?</summary><label for="offline-32">Your answer</label><textarea id="offline-32" rows="3"></textarea><details><summary>Reveal answer</summary><p>It combines the values and the literal space to return John Smith.</p><p class="source">9 data cleaning.pptx · Slides 2–7</p></details></details>
+<details class="offline-item"><summary>33. What WHERE condition finds customers with a missing email?</summary><label for="offline-33">Your answer</label><textarea id="offline-33" rows="3"></textarea><details><summary>Reveal answer</summary><p>WHERE email IS NULL selects the rows where email is missing.</p><p class="source">9 data cleaning.pptx · Slides 2–7</p></details></details>
+<details class="offline-item"><summary>34. What expression displays &#x27;No Email&#x27; when an email is NULL?</summary><label for="offline-34">Your answer</label><textarea id="offline-34" rows="3"></textarea><details><summary>Reveal answer</summary><p>COALESCE(email, &#x27;No Email&#x27;) returns the first non-NULL argument. In a SELECT it changes the displayed result.</p><p class="source">9 data cleaning.pptx · Slides 2–7</p></details></details>
+</section>
+</section>
+<div id="quiz-app" data-subject="ADBMS" hidden>
+<section class="panel" id="item"><div class="quiz-topline"><span id="topic" class="source"></span><span id="counter" role="status"></span></div><p id="count" class="source"></p><progress id="progress" aria-label="Questions answered"></progress><h2 id="question" tabindex="-1"></h2>
+<div class="quiz-fields"><div><label id="entry-label" for="entry">Your answer</label><textarea id="entry" rows="5"></textarea></div><section class="answer-panel" id="answer" hidden><h3 id="model-title" tabindex="-1">Model answer</h3><p id="model"></p><p class="source" id="reference"></p></section></div>
+<div class="status" id="message" role="status"></div><button id="reveal" class="primary" type="button" hidden>Reveal answer</button><fieldset class="judgement" id="grades" hidden><legend>How did you do?</legend><div class="controls"><button type="button" value="got" aria-pressed="false">Got it</button><button type="button" value="partial" aria-pressed="false">Partial</button><button type="button" value="review" aria-pressed="false">Review again</button></div></fieldset>
+<div class="controls"><button type="button" id="previous">Previous</button><button type="button" id="next" class="primary">Next question</button></div>
+<div id="draft-controls"><label for="jump">Jump to a question</label><select id="jump"></select><div class="controls"><button type="button" id="finish">Finish answers</button></div></div>
+<div class="controls" id="review-controls" hidden><button type="button" id="back-to-summary">Back to summary</button></div></section>
+<section class="panel" id="done" hidden><h2 id="summary-title" tabindex="-1">All answers complete</h2><p id="ratings-summary"></p><div class="controls"><button type="button" class="primary" id="copy">Copy all answers</button><button type="button" id="start-review">Self-check answers</button><button type="button" id="edit">Edit answers</button><button type="button" id="retry">Retry Partial and Review again</button></div>
+<div id="export-panel" hidden><label class="strong-label" for="export-text">Questions and your answers</label><textarea id="export-text" readonly rows="10"></textarea><div class="controls"><button type="button" id="select-export">Select all text</button></div><p id="copy-status" class="status" role="status"></p></div></section>
+</div>
+</main>
+<script id="questions" type="application/json">[{"topic": "OLTP and OLAP", "source": "6 etl.pptx · Slides 1–6", "question": "What kind of work is OLTP designed to handle?", "answer": "OLTP stands for Online Transaction Processing. It handles many short day-to-day transactions, such as creating an order or updating inventory."}, {"topic": "OLTP and OLAP", "source": "6 etl.pptx · Slides 1–6", "question": "Why does row-based storage suit many OLTP writes?", "answer": "The fields of a record are stored together, which suits inserts and updates that touch one or a few complete rows."}, {"topic": "OLTP and OLAP", "source": "6 etl.pptx · Slides 1–6", "question": "What kind of work is OLAP designed to handle?", "answer": "OLAP stands for Online Analytical Processing. It supports read-heavy queries that scan and aggregate large amounts of historical data."}, {"topic": "OLTP and OLAP", "source": "6 etl.pptx · Slides 1–6", "question": "Why does column-based storage suit many OLAP queries?", "answer": "An engine can read the columns used in a query and skip unrelated columns. For example, summing sales may only need the total column."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What is a data warehouse?", "answer": "A data warehouse integrates data from sources such as operational systems and stores curated data for reporting and analysis."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What happens during the extract step of ETL?", "answer": "Extract collects records from source systems such as databases, files, or applications."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What happens during the transform step of ETL?", "answer": "Transform prepares data for the target, for example by standardizing dates, validating IDs, or cleaning names."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What happens during the load step of ETL?", "answer": "Load writes the prepared data to the target repository, such as a data warehouse."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What is the purpose of a staging area?", "answer": "Staging is the working area between source systems and the published data, where raw records can be held and prepared."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What data belongs in the Bronze layer?", "answer": "Bronze holds raw ingested source data."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What data belongs in the Silver layer?", "answer": "Silver holds data that has been filtered, cleaned, or enriched."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "What data belongs in the Gold layer?", "answer": "Gold holds business-ready data for reporting or analytics, such as regional sales totals."}, {"topic": "Data warehouses and ETL", "source": "6 etl.pptx · Slides 7–15", "question": "How does batch processing differ from streaming?", "answer": "Batch processes groups of records on a schedule. Streaming processes incoming events continuously when fresher results matter."}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "How does Parquet organize values differently from CSV?", "answer": "CSV is plain text arranged in rows. Parquet is a typed, column-oriented file format."}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "Why can a query reading one column scan less data in Parquet than in CSV?", "answer": "The engine can read the needed Parquet column and skip other columns. With CSV it typically reads through the rows to parse the selected field."}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "How does run-length encoding represent repeated values?", "answer": "It represents a run using a value and a count, such as four consecutive A values represented as A × 4."}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "How does compression reduce the work of an analytical scan?", "answer": "A codec reduces the bytes stored on disk. A scan can transfer fewer bytes, though it has to decode or decompress the data."}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "What role does DuckDB play when querying a Parquet file?", "answer": "DuckDB is an embedded analytical SQL database engine that can query Parquet directly, for example SELECT SUM(total) FROM 'sales.parquet'."}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "Which DuckDB SQL command exports query results to a Parquet file?", "answer": "COPY (SELECT * FROM read_csv_auto('input.csv')) TO 'output.parquet' (FORMAT PARQUET);"}, {"topic": "Parquet and DuckDB", "source": "7 PARQUET.pptx · Slides 1–13", "question": "How can a DuckDB database survive closing the connection?", "answer": "Open a named database file, for example duckdb.connect('sales.duckdb'), then reopen the same file to access persisted tables."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "How does a database generate an auto-increment BIGINT ID?", "answer": "A database-managed sequence or identity column assigns increasing IDs on insert. The sequence can have gaps."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "How can two offline devices generate IDs before they synchronize?", "answer": "Each device can generate UUIDs independently, with a very low collision probability, then sync the records later."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "How much larger is a UUID than a BIGINT as a stored key value?", "answer": "A BIGINT value uses 8 bytes. A UUID value uses 16 bytes. Each can be stored in a column and indexed as a primary key."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "What can happen when two separate databases merge records identified by their own sequential IDs?", "answer": "They may have issued the same ID to different records. Merging requires coordination, ID remapping, or another conflict-handling strategy."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "How does UUIDv7 differ from UUIDv4 for B-tree inserts?", "answer": "UUIDv4 is random and inserts can scatter across the index. UUIDv7 includes a timestamp, so keys generated around the same time tend to cluster."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "When does auto-increment alone make sense for a primary key?", "answer": "It suits a centralized system with one database coordinating inserts, where compact keys and joins are useful."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "When does using only a UUID primary key make sense?", "answer": "It suits independent writers, such as offline clients or distributed services, that need to create records before synchronizing."}, {"topic": "Database identifiers", "source": "8 uuid.pptx · Slides 1–14", "question": "What does each key do in a hybrid BIGINT and UUID design?", "answer": "The BIGINT primary key supports compact internal relationships. A separate unique UUID identifies public resources in the API. The API still checks permissions."}, {"topic": "Data cleaning", "source": "9 data cleaning.pptx · Slides 2–7", "question": "What does SELECT DISTINCT name, city return?", "answer": "One row per unique combination of name and city in the query result. It leaves stored rows intact."}, {"topic": "Data cleaning", "source": "9 data cleaning.pptx · Slides 2–7", "question": "What does SPLIT_PART('John Michael Smith', ' ', 1) return?", "answer": "It returns John. The space is the delimiter, and 1 selects the first field."}, {"topic": "Data cleaning", "source": "9 data cleaning.pptx · Slides 2–7", "question": "What does TRIM(' Mary ') return?", "answer": "It returns Mary by removing spaces from the beginning and end."}, {"topic": "Data cleaning", "source": "9 data cleaning.pptx · Slides 2–7", "question": "What does CONCAT('John', ' ', 'Smith') return?", "answer": "It combines the values and the literal space to return John Smith."}, {"topic": "Data cleaning", "source": "9 data cleaning.pptx · Slides 2–7", "question": "What WHERE condition finds customers with a missing email?", "answer": "WHERE email IS NULL selects the rows where email is missing."}, {"topic": "Data cleaning", "source": "9 data cleaning.pptx · Slides 2–7", "question": "What expression displays 'No Email' when an email is NULL?", "answer": "COALESCE(email, 'No Email') returns the first non-NULL argument. In a SELECT it changes the displayed result."}]</script>
+<script>
+(function () {
+  'use strict';
+
+  const byId = (id) => document.getElementById(id);
+  const items = JSON.parse(byId('questions').textContent);
+  const subject = byId('quiz-app').dataset.subject;
+  const storageKey = 'study-kit.single-focus.v1.' + subject;
+  const labels = {got: 'Got it', partial: 'Partial', review: 'Review again'};
+  const all = items.map((_, index) => index);
+  const grades = new Map();
+  const revealed = new Set();
+  const retryDrafts = new Map();
+  let drafts = items.map(() => '');
+  let mode = 'answer';
+  let queue = all;
+  let position = 0;
+  let lastDraftPosition = 0;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved) && saved.length === items.length &&
+        saved.every((value) => typeof value === 'string')) {
+      drafts = saved;
+    }
+  } catch (error) {
+    // The quiz still works when local file storage is disabled.
+  }
+
+  function firstBlank() {
+    return drafts.findIndex((answer) => !answer.trim());
+  }
+
+  function answeredCount() {
+    return drafts.reduce((total, answer) => total + Number(Boolean(answer.trim())), 0);
+  }
+
+  function updateProgress() {
+    const count = answeredCount();
+    byId('progress').max = items.length;
+    byId('progress').value = count;
+    byId('count').textContent = count + ' of ' + items.length + ' answered';
+  }
+
+  for (const [index, item] of items.entries()) {
+    const chapter = item.topic;
+    let group = byId('jump').lastElementChild;
+    if (!group || group.label !== chapter) {
+      group = document.createElement('optgroup');
+      group.label = chapter;
+      byId('jump').appendChild(group);
+    }
+    group.appendChild(new Option((index + 1) + '. ' + item.question, String(index)));
+  }
+
+  function setMode(nextMode, nextQueue, nextPosition) {
+    mode = nextMode;
+    queue = nextQueue;
+    position = nextPosition;
+  }
+
+  function renderItem(moveFocus) {
+    const index = queue[position];
+    const item = items[index];
+    const answering = mode === 'answer';
+    const retrying = mode === 'retry';
+    const opened = !answering && revealed.has(index);
+    const prefix = answering ? 'Question' : retrying ? 'Retry' : 'Self-check';
+
+    byId('done').hidden = true;
+    byId('item').hidden = false;
+    byId('counter').textContent = prefix + ' ' + (position + 1) + ' / ' + queue.length;
+    byId('topic').textContent = item.topic;
+    byId('question').textContent = item.question;
+    byId('draft-controls').hidden = !answering;
+    byId('review-controls').hidden = answering;
+    byId('entry-label').textContent = retrying ? 'Your retry answer' : 'Your answer';
+    byId('entry').value = retrying ? (retryDrafts.get(index) || '') : drafts[index];
+    byId('entry').readOnly = mode === 'review';
+    byId('item').classList.toggle('side-by-side', opened);
+    byId('answer').hidden = !opened;
+    byId('model').textContent = opened ? item.answer : '';
+    byId('reference').textContent = opened ? item.source : '';
+    byId('reveal').hidden = answering || opened;
+    byId('grades').hidden = !opened;
+    byId('jump').value = String(index);
+    byId('previous').disabled = position === 0;
+    byId('next').textContent = position + 1 < queue.length ? 'Next question'
+      : answering ? 'Finish answers' : 'See summary';
+    byId('message').textContent = '';
+    for (const button of byId('grades').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(grades.get(index) === button.value));
+    }
+    updateProgress();
+    if (moveFocus) byId('question').focus();
+  }
+
+  function showDone() {
+    const missing = firstBlank();
+    if (missing >= 0) {
+      setMode('answer', all, missing);
+      renderItem(true);
+      const count = items.length - answeredCount();
+      byId('message').textContent = 'Finish the ' + count + (count === 1 ? ' remaining answer.' : ' remaining answers.');
+      return;
+    }
+    byId('item').hidden = true;
+    byId('done').hidden = false;
+    byId('export-panel').hidden = true;
+    byId('copy-status').textContent = '';
+    byId('retry').disabled = !all.some((index) => ['partial', 'review'].includes(grades.get(index)));
+    const counts = {got: 0, partial: 0, review: 0};
+    for (const rating of grades.values()) counts[rating] += 1;
+    byId('ratings-summary').textContent = [
+      'Got it ' + counts.got,
+      'Partial ' + counts.partial,
+      'Review again ' + counts.review,
+      'Unrated ' + (items.length - grades.size)
+    ].join(' · ');
+    byId('summary-title').focus();
+  }
+
+  byId('entry').addEventListener('input', (event) => {
+    const index = queue[position];
+    if (mode === 'retry') {
+      retryDrafts.set(index, event.target.value);
+      return;
+    }
+    if (mode !== 'answer') return;
+    drafts[index] = event.target.value;
+    grades.delete(index);
+    revealed.delete(index);
+    byId('message').textContent = '';
+    updateProgress();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(drafts));
+    } catch (error) {
+      // Keep the draft in memory for this session.
+    }
+  });
+
+  byId('jump').addEventListener('change', (event) => {
+    position = Number(event.target.value);
+    renderItem(true);
+  });
+
+  byId('previous').addEventListener('click', () => {
+    position -= 1;
+    renderItem(true);
+  });
+
+  byId('next').addEventListener('click', () => {
+    if (position + 1 < queue.length) {
+      position += 1;
+      renderItem(true);
+    } else {
+      if (mode === 'answer') lastDraftPosition = position;
+      showDone();
+    }
+  });
+
+  byId('finish').addEventListener('click', () => {
+    lastDraftPosition = position;
+    showDone();
+  });
+  byId('back-to-summary').addEventListener('click', showDone);
+
+  byId('edit').addEventListener('click', () => {
+    setMode('answer', all, lastDraftPosition);
+    renderItem(true);
+  });
+
+  byId('start-review').addEventListener('click', () => {
+    const next = all.findIndex((index) => !grades.has(index));
+    setMode('review', all, next >= 0 ? next : 0);
+    renderItem(true);
+  });
+
+  byId('retry').addEventListener('click', () => {
+    const missed = all.filter((index) => ['partial', 'review'].includes(grades.get(index)));
+    retryDrafts.clear();
+    for (const index of missed) revealed.delete(index);
+    setMode('retry', missed, 0);
+    renderItem(true);
+  });
+
+  byId('reveal').addEventListener('click', () => {
+    const index = queue[position];
+    if (mode === 'retry' && !(retryDrafts.get(index) || '').trim()) {
+      byId('message').textContent = 'Write a retry answer first.';
+      byId('entry').focus();
+      return;
+    }
+    revealed.add(index);
+    renderItem(false);
+    byId('model-title').focus();
+  });
+
+  for (const button of byId('grades').querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      grades.set(queue[position], button.value);
+      for (const option of byId('grades').querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+    });
+  }
+
+  function selectExport() {
+    const output = byId('export-text');
+    output.focus();
+    output.select();
+    output.setSelectionRange(0, output.value.length);
+  }
+
+  byId('copy').addEventListener('click', async () => {
+    byId('export-text').value = subject + ' quiz answers\n\n' + items.map((item, index) =>
+      (index + 1) + '. Question: ' + item.question + '\nAnswer: ' + drafts[index].trim()
+    ).join('\n\n');
+    byId('export-panel').hidden = false;
+    selectExport();
+    let copied = false;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(byId('export-text').value);
+        copied = true;
+      } else {
+        copied = document.execCommand('copy');
+      }
+    } catch (error) {
+      try {
+        copied = document.execCommand('copy');
+      } catch (fallbackError) {
+        copied = false;
+      }
+    }
+
+    byId('copy-status').textContent = copied
+      ? 'Copied. Paste your answers into chat.'
+      : 'Copy the selected text using your browser or keyboard.';
+  });
+
+  byId('select-export').addEventListener('click', selectExport);
+
+  position = Math.max(0, firstBlank());
+  renderItem(false);
+  byId('quiz-app').hidden = false;
+  byId('offline-quiz').hidden = true;
+}());
+</script>
+</body>
+</html>

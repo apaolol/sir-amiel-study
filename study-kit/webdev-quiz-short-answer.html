@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-subject="webdev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Development short-answer quiz</title>
+<style>
+:root{color-scheme:light;--ink:#182527;--muted:#475f60;--accent:#24594f;--line:#d9e3dd;--paper:#fffefa;--wash:#edf2ed;--surface:#fff;--code:#17282b}
+:root[data-subject="webdev"]{--accent:#284f79;--line:#dbe4ee;--wash:#eef3f9;--paper:#fbfdff}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #957117;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin-block-start:0}
+h1,h2,h3{line-height:1.15}
+h1{font:clamp(2.45rem,7vw,4.8rem)/.99 Georgia,serif;letter-spacing:-.055em;margin-bottom:.7rem}
+h2{font:clamp(1.65rem,4vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin-bottom:.7rem}
+h3{font-size:1.1rem;margin-bottom:.5rem}
+.masthead{border-bottom:1px solid var(--line);background:var(--wash)}
+.mast-inner,.wrap{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+.mast-inner{min-height:3.7rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.55rem}
+.brand{font-weight:750;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{padding:.22rem .55rem;border-radius:.35rem;text-decoration:none;font-size:.9rem}
+nav a[aria-current=page]{background:var(--accent);color:#fff}
+.hero{margin:2.3rem 0 1.6rem}
+.hero p{color:var(--muted);max-width:70ch;margin:0}
+.wrap{padding-bottom:3rem}
+.source{font-size:.83rem;color:var(--muted);margin:0}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700}
+details ol{margin:.55rem 0 0;padding-left:1.35rem}
+.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem);border-radius:.8rem}
+.quiz-wrap{max-width:920px}
+.quiz-topline,.controls,.watch-options{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.quiz-topline{justify-content:space-between;margin-bottom:.75rem}
+.controls{margin-top:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid #859999;border-radius:.45rem;padding:.42rem .75rem;min-height:2.5rem}
+button{cursor:pointer;font-weight:650}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover{box-shadow:0 0 0 2px var(--line)}
+textarea{width:100%;resize:vertical;min-height:10rem;font:inherit;padding:.75rem;border:1px solid #859999;border-radius:.45rem;background:var(--paper);color:var(--ink)}
+.answer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1rem}
+.answer-grid label{font-weight:700}
+.answer-grid textarea{margin-top:.35rem}
+.answer-panel{background:var(--wash);border-radius:.6rem;padding:1rem}
+.answer-panel ul{padding-left:1.2rem;margin:.4rem 0 .7rem}
+.judgement{border:0;padding:0;margin:1rem 0 0}
+.judgement legend{font-weight:700}
+small,.hint{color:var(--muted)}
+@media(max-width:700px){.review-grid,.watch-grid,.answer-grid{grid-template-columns:1fr}.contents{position:static}.mast-inner{justify-content:flex-start}.hero{margin-top:1.55rem}}
+
+
+textarea{font-size:1rem}
+#entry-label,.strong-label{display:block;font-weight:700}
+#entry{margin-top:.35rem;min-height:9rem}
+.quiz-fields{display:grid;gap:1rem;margin-top:1rem}
+.side-by-side .quiz-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.answer-panel p{margin:.5rem 0}
+.answer-panel p.source{margin-bottom:0}
+#progress{width:100%;display:block;height:.65rem;accent-color:var(--accent);margin-bottom:1rem}
+.status:not(:empty){font-weight:650;margin:.5rem 0;color:var(--accent)}
+.status:empty{display:none}
+#draft-controls{margin-top:1rem}
+#draft-controls label{display:block;font-weight:700;margin-bottom:.4rem}
+#jump{width:100%;min-width:0}
+#item button,#done button{min-height:44px}
+#export-panel{margin-top:1rem}
+#export-text{margin-top:.45rem}
+.offline-topic{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.offline-item{padding:.8rem 0}
+.offline-item>label{display:block;margin-top:.65rem;font-weight:650}
+.offline-item textarea{margin:.35rem 0;min-height:5rem}
+@media(max-width:620px){.side-by-side .quiz-fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-inner"><a class="brand" href="webdev-reviewer.html">Web Development</a><nav aria-label="Study kit"><a href="webdev-reviewer.html">Reviewer</a><a href="webdev-watch.html">Watch cards</a><a href="webdev-quiz-short-answer.html" aria-current="page">Short-answer quiz</a><a href="webdev-quiz.html">Essay quiz</a><a href="adbms-quiz-short-answer.html">ADBMS short-answer quiz</a></nav></div></header>
+<main class="wrap quiz-wrap"><header class="hero"><h1>Web Development short-answer quiz</h1><p>61 short-answer questions in lecture order. Finish your answers, then self-check or copy them into chat.</p></header>
+<section id="offline-quiz" class="panel"><h2>Quiz questions</h2><p>Open a question to type your answer and reveal the model answer. Open the file in a browser with JavaScript for automatic self-check totals and copying all answers together.</p>
+<section class="offline-topic"><h3>HTML, CSS, and JavaScript</h3>
+<details class="offline-item"><summary>1. What role does HTML play in a web page?</summary><label for="offline-1">Your answer</label><textarea id="offline-1" rows="3"></textarea><details><summary>Reveal answer</summary><p>HTML gives content structure and meaning through elements such as headings, links, lists, and form controls.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>2. When would you choose an ordered HTML list?</summary><label for="offline-2">Your answer</label><textarea id="offline-2" rows="3"></textarea><details><summary>Reveal answer</summary><p>Use an ordered list, &lt;ol&gt;, when sequence matters, such as in a recipe or set of instructions.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>3. Which HTML attribute sets the destination of a link?</summary><label for="offline-3">Your answer</label><textarea id="offline-3" rows="3"></textarea><details><summary>Reveal answer</summary><p>The href attribute on an anchor sets the destination, for example href=&quot;#notes&quot;.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>4. What role does CSS play in a web page?</summary><label for="offline-4">Your answer</label><textarea id="offline-4" rows="3"></textarea><details><summary>Reveal answer</summary><p>CSS controls visual presentation such as color, fonts, spacing, and layout.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>5. Which box-model property adds space between the content and border?</summary><label for="offline-5">Your answer</label><textarea id="offline-5" rows="3"></textarea><details><summary>Reveal answer</summary><p>Padding is the space inside the border around the content.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>6. Which box-model property adds space outside an element’s border?</summary><label for="offline-6">Your answer</label><textarea id="offline-6" rows="3"></textarea><details><summary>Reveal answer</summary><p>Margin creates space outside the border, for example to separate neighboring cards.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>7. How would you use the same stylesheet on several pages?</summary><label for="offline-7">Your answer</label><textarea id="offline-7" rows="3"></textarea><details><summary>Reveal answer</summary><p>Link an external CSS file from each page, for example &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>8. Which Flexbox property distributes items along the main axis?</summary><label for="offline-8">Your answer</label><textarea id="offline-8" rows="3"></textarea><details><summary>Reveal answer</summary><p>justify-content distributes flex items along the main axis.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+<details class="offline-item"><summary>9. How do you let Flexbox items flow onto additional lines?</summary><label for="offline-9">Your answer</label><textarea id="offline-9" rows="3"></textarea><details><summary>Reveal answer</summary><p>Set flex-wrap: wrap on the flex container.</p><p class="source">webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6</p></details></details>
+</section>
+<section class="offline-topic"><h3>Inputs, JavaScript, and the DOM</h3>
+<details class="offline-item"><summary>10. Which input lets a user pick one option from a group?</summary><label for="offline-10">Your answer</label><textarea id="offline-10" rows="3"></textarea><details><summary>Reveal answer</summary><p>Use radio inputs with the same name so only one choice can be selected.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>11. What role does JavaScript play in a web page?</summary><label for="offline-11">Your answer</label><textarea id="offline-11" rows="3"></textarea><details><summary>Reveal answer</summary><p>JavaScript adds behavior, such as handling clicks, validating input, and updating content.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>12. When would you choose let instead of const?</summary><label for="offline-12">Your answer</label><textarea id="offline-12" rows="3"></textarea><details><summary>Reveal answer</summary><p>Use let for a binding you want to reassign. Both let and const are block-scoped.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>13. What is the difference between null and undefined in JavaScript?</summary><label for="offline-13">Your answer</label><textarea id="offline-13" rows="3"></textarea><details><summary>Reveal answer</summary><p>null represents an explicit absence. undefined often indicates a binding or property without an assigned value.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>14. Why does 5 === &#x27;5&#x27; evaluate to false?</summary><label for="offline-14">Your answer</label><textarea id="offline-14" rows="3"></textarea><details><summary>Reveal answer</summary><p>Strict equality compares value and type without coercion. One operand is a number and the other is a string.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>15. What does continue do in a loop?</summary><label for="offline-15">Your answer</label><textarea id="offline-15" rows="3"></textarea><details><summary>Reveal answer</summary><p>It skips the rest of the current iteration and moves to the next iteration.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>16. What is a function parameter?</summary><label for="offline-16">Your answer</label><textarea id="offline-16" rows="3"></textarea><details><summary>Reveal answer</summary><p>A parameter is the name in the definition that receives the argument value when the function is called.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>17. What is the DOM?</summary><label for="offline-17">Your answer</label><textarea id="offline-17" rows="3"></textarea><details><summary>Reveal answer</summary><p>The DOM is the browser&#x27;s object representation of the document, which JavaScript can read and change.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+<details class="offline-item"><summary>18. How can JavaScript change a message’s text using its element ID?</summary><label for="offline-18">Your answer</label><textarea id="offline-18" rows="3"></textarea><details><summary>Reveal answer</summary><p>Select it with document.getElementById(&#x27;message&#x27;), then assign its textContent, for example el.textContent = &#x27;Saved&#x27;.</p><p class="source">inputs and js.pptx · Slides 1–29</p></details></details>
+</section>
+<section class="offline-topic"><h3>Backend and SQLModel</h3>
+<details class="offline-item"><summary>19. What does the backend do when it receives an application request?</summary><label for="offline-19">Your answer</label><textarea id="offline-19" rows="3"></textarea><details><summary>Reveal answer</summary><p>It runs server-side logic, such as checking access, validating input, reading or writing data, and preparing a response.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>20. What does a SQLModel class declared with table=True represent?</summary><label for="offline-20">Your answer</label><textarea id="offline-20" rows="3"></textarea><details><summary>Reveal answer</summary><p>It represents a database table. A model object corresponds to one row, and its fields map to columns.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>21. What does the database engine do in SQLModel?</summary><label for="offline-21">Your answer</label><textarea id="offline-21" rows="3"></textarea><details><summary>Reveal answer</summary><p>It manages connections to the database identified by a connection URL.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>22. Which Session operation adds a new object for insertion?</summary><label for="offline-22">Your answer</label><textarea id="offline-22" rows="3"></textarea><details><summary>Reveal answer</summary><p>Use session.add(employee) to stage the new object for insertion.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>23. How can a session fetch an employee by primary key?</summary><label for="offline-23">Your answer</label><textarea id="offline-23" rows="3"></textarea><details><summary>Reveal answer</summary><p>Use session.get(Employee, 7) to fetch the row with primary key 7.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>24. How do you update the name of a loaded employee object?</summary><label for="offline-24">Your answer</label><textarea id="offline-24" rows="3"></textarea><details><summary>Reveal answer</summary><p>Set employee.name to the new value, then commit through the session to save it.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>25. Which Session operation marks a loaded employee for deletion?</summary><label for="offline-25">Your answer</label><textarea id="offline-25" rows="3"></textarea><details><summary>Reveal answer</summary><p>Use session.delete(employee) to mark it for deletion.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>26. Why do you call session.commit() after a database change?</summary><label for="offline-26">Your answer</label><textarea id="offline-26" rows="3"></textarea><details><summary>Reveal answer</summary><p>It commits the transaction so pending writes such as inserts, updates, or deletes are saved.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>27. What does a foreign key represent?</summary><label for="offline-27">Your answer</label><textarea id="offline-27" rows="3"></textarea><details><summary>Reveal answer</summary><p>It links a row to another table, for example an employee department ID referencing a department row.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+<details class="offline-item"><summary>28. How can a SQLModel session execute a raw SQL query?</summary><label for="offline-28">Your answer</label><textarea id="offline-28" rows="3"></textarea><details><summary>Reveal answer</summary><p>Wrap the SQL with text(), pass it to session.exec(), and read the returned results.</p><p class="source">intro to backend.pptx · Slides 1–22</p></details></details>
+</section>
+<section class="offline-topic"><h3>APIs and HTTP methods</h3>
+<details class="offline-item"><summary>29. What is an API?</summary><label for="offline-29">Your answer</label><textarea id="offline-29" rows="3"></textarea><details><summary>Reveal answer</summary><p>An API defines how software components communicate, for example what a client can request and what a server sends back.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+<details class="offline-item"><summary>30. What does statelessness mean for a REST API?</summary><label for="offline-30">Your answer</label><textarea id="offline-30" rows="3"></textarea><details><summary>Reveal answer</summary><p>Each request carries the context needed to process it independently. The server can still store persistent resource data, such as employee records.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+<details class="offline-item"><summary>31. What is the purpose of GET?</summary><label for="offline-31">Your answer</label><textarea id="offline-31" rows="3"></textarea><details><summary>Reveal answer</summary><p>GET retrieves a representation of a resource, such as GET /employees/7.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+<details class="offline-item"><summary>32. What is the purpose of POST?</summary><label for="offline-32">Your answer</label><textarea id="offline-32" rows="3"></textarea><details><summary>Reveal answer</summary><p>POST submits data for processing, commonly to create a resource, such as POST /employees.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+<details class="offline-item"><summary>33. What is the purpose of PUT?</summary><label for="offline-33">Your answer</label><textarea id="offline-33" rows="3"></textarea><details><summary>Reveal answer</summary><p>PUT sends the intended replacement representation of a resource.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+<details class="offline-item"><summary>34. What is the purpose of PATCH?</summary><label for="offline-34">Your answer</label><textarea id="offline-34" rows="3"></textarea><details><summary>Reveal answer</summary><p>PATCH applies a partial change to a resource, such as changing only an employee&#x27;s email.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+<details class="offline-item"><summary>35. What is the purpose of DELETE?</summary><label for="offline-35">Your answer</label><textarea id="offline-35" rows="3"></textarea><details><summary>Reveal answer</summary><p>DELETE requests removal of the specified resource.</p><p class="source">api.pptx · Slides 1–11</p></details></details>
+</section>
+<section class="offline-topic"><h3>HTTP requests and responses</h3>
+<details class="offline-item"><summary>36. What does the method tell the server in an HTTP request?</summary><label for="offline-36">Your answer</label><textarea id="offline-36" rows="3"></textarea><details><summary>Reveal answer</summary><p>It identifies the requested operation, such as retrieving a resource with GET.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>37. What does the path identify in an HTTP request?</summary><label for="offline-37">Your answer</label><textarea id="offline-37" rows="3"></textarea><details><summary>Reveal answer</summary><p>It identifies the target on the server. In /employees/7, 7 identifies the requested employee.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>38. What does Content-Type describe?</summary><label for="offline-38">Your answer</label><textarea id="offline-38" rows="3"></textarea><details><summary>Reveal answer</summary><p>It describes the format of the body being sent, for example application/json.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>39. What does the Accept header describe?</summary><label for="offline-39">Your answer</label><textarea id="offline-39" rows="3"></textarea><details><summary>Reveal answer</summary><p>It indicates the response formats the client prefers.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>40. What does the Authorization header carry?</summary><label for="offline-40">Your answer</label><textarea id="offline-40" rows="3"></textarea><details><summary>Reveal answer</summary><p>It carries credentials, such as a bearer token used to authenticate the request.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>41. What does a request body carry?</summary><label for="offline-41">Your answer</label><textarea id="offline-41" rows="3"></textarea><details><summary>Reveal answer</summary><p>It carries input for the server, such as JSON with the fields of an employee to create.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>42. What are the parts of an HTTP response?</summary><label for="offline-42">Your answer</label><textarea id="offline-42" rows="3"></textarea><details><summary>Reveal answer</summary><p>A response carries a status code, headers, and an optional body containing data or error details.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>43. What does HTTP 200 mean?</summary><label for="offline-43">Your answer</label><textarea id="offline-43" rows="3"></textarea><details><summary>Reveal answer</summary><p>200 OK means the request succeeded.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>44. What does HTTP 201 mean?</summary><label for="offline-44">Your answer</label><textarea id="offline-44" rows="3"></textarea><details><summary>Reveal answer</summary><p>201 Created means the request succeeded and created a resource.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>45. What does HTTP 204 mean?</summary><label for="offline-45">Your answer</label><textarea id="offline-45" rows="3"></textarea><details><summary>Reveal answer</summary><p>204 No Content means the request succeeded and the response has no body.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>46. What does HTTP 400 mean?</summary><label for="offline-46">Your answer</label><textarea id="offline-46" rows="3"></textarea><details><summary>Reveal answer</summary><p>400 Bad Request means the server considers the request invalid, for example because the input is malformed.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>47. What does HTTP 401 mean?</summary><label for="offline-47">Your answer</label><textarea id="offline-47" rows="3"></textarea><details><summary>Reveal answer</summary><p>401 Unauthorized means valid authentication credentials are missing or invalid.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>48. What does HTTP 404 mean?</summary><label for="offline-48">Your answer</label><textarea id="offline-48" rows="3"></textarea><details><summary>Reveal answer</summary><p>404 Not Found means the requested resource could not be found.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+<details class="offline-item"><summary>49. What does HTTP 500 mean?</summary><label for="offline-49">Your answer</label><textarea id="offline-49" rows="3"></textarea><details><summary>Reveal answer</summary><p>500 Internal Server Error means the server encountered an unexpected condition handling the request.</p><p class="source">api.pptx · Slides 8–13</p></details></details>
+</section>
+<section class="offline-topic"><h3>FastAPI and routing</h3>
+<details class="offline-item"><summary>50. What does a FastAPI route decorator do?</summary><label for="offline-50">Your answer</label><textarea id="offline-50" rows="3"></textarea><details><summary>Reveal answer</summary><p>It connects an HTTP method and path to a request handler, for example @app.get(&#x27;/employees&#x27;).</p><p class="source">api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4</p></details></details>
+<details class="offline-item"><summary>51. How does FastAPI get the employee ID from /employees/7?</summary><label for="offline-51">Your answer</label><textarea id="offline-51" rows="3"></textarea><details><summary>Reveal answer</summary><p>A route pattern such as /employees/{id} captures 7 as the path parameter id.</p><p class="source">api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4</p></details></details>
+<details class="offline-item"><summary>52. What is the role of a typed model parameter in a FastAPI POST handler?</summary><label for="offline-52">Your answer</label><textarea id="offline-52" rows="3"></textarea><details><summary>Reveal answer</summary><p>FastAPI parses and validates request-body fields into that typed model.</p><p class="source">api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4</p></details></details>
+<details class="offline-item"><summary>53. What is APIRouter used for in FastAPI?</summary><label for="offline-53">Your answer</label><textarea id="offline-53" rows="3"></textarea><details><summary>Reveal answer</summary><p>It groups related routes, often with a shared path prefix. The main app registers the group with include_router().</p><p class="source">api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4</p></details></details>
+</section>
+<section class="offline-topic"><h3>Security and browser requests</h3>
+<details class="offline-item"><summary>54. How does encryption differ from hashing?</summary><label for="offline-54">Your answer</label><textarea id="offline-54" rows="3"></textarea><details><summary>Reveal answer</summary><p>Encryption is reversible with the right key and protects confidentiality. Hashing produces a one-way digest useful for verification.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>55. How does a login service verify a password using a stored hash?</summary><label for="offline-55">Your answer</label><textarea id="offline-55" rows="3"></textarea><details><summary>Reveal answer</summary><p>It uses a password-hashing library to check the submitted password against the stored salted verifier.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>56. What makes a denial-of-service attack distributed?</summary><label for="offline-56">Your answer</label><textarea id="offline-56" rows="3"></textarea><details><summary>Reveal answer</summary><p>Traffic comes from many sources and can exhaust service capacity, preventing legitimate users from getting reliable access.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>57. How does rate limiting protect availability?</summary><label for="offline-57">Your answer</label><textarea id="offline-57" rows="3"></textarea><details><summary>Reveal answer</summary><p>It caps requests per window, for example by account or IP address, to curb bursts. Traffic from many sources can still overload a service.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>58. Where does Axios expose the returned data on success?</summary><label for="offline-58">Your answer</label><textarea id="offline-58" rows="3"></textarea><details><summary>Reveal answer</summary><p>The response payload is available as response.data after awaiting the request.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>59. What determines a browser origin?</summary><label for="offline-59">Your answer</label><textarea id="offline-59" rows="3"></textarea><details><summary>Reveal answer</summary><p>The scheme, host, and port determine the origin. Different ports mean different origins.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>60. What does CORS control?</summary><label for="offline-60">Your answer</label><textarea id="offline-60" rows="3"></textarea><details><summary>Reveal answer</summary><p>It lets the API indicate which external origins the browser may allow to access its responses. The browser enforces the rule.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+<details class="offline-item"><summary>61. Why might a request succeed in Postman but fail with a CORS error in a browser?</summary><label for="offline-61">Your answer</label><textarea id="offline-61" rows="3"></textarea><details><summary>Reveal answer</summary><p>Postman is not subject to browser CORS enforcement. A browser requires the API to allow the requesting frontend origin for the relevant cross-origin access.</p><p class="source">intro to security.pptx · Slides 5–14</p></details></details>
+</section>
+</section>
+<div id="quiz-app" data-subject="Web Development" hidden>
+<section class="panel" id="item"><div class="quiz-topline"><span id="topic" class="source"></span><span id="counter" role="status"></span></div><p id="count" class="source"></p><progress id="progress" aria-label="Questions answered"></progress><h2 id="question" tabindex="-1"></h2>
+<div class="quiz-fields"><div><label id="entry-label" for="entry">Your answer</label><textarea id="entry" rows="5"></textarea></div><section class="answer-panel" id="answer" hidden><h3 id="model-title" tabindex="-1">Model answer</h3><p id="model"></p><p class="source" id="reference"></p></section></div>
+<div class="status" id="message" role="status"></div><button id="reveal" class="primary" type="button" hidden>Reveal answer</button><fieldset class="judgement" id="grades" hidden><legend>How did you do?</legend><div class="controls"><button type="button" value="got" aria-pressed="false">Got it</button><button type="button" value="partial" aria-pressed="false">Partial</button><button type="button" value="review" aria-pressed="false">Review again</button></div></fieldset>
+<div class="controls"><button type="button" id="previous">Previous</button><button type="button" id="next" class="primary">Next question</button></div>
+<div id="draft-controls"><label for="jump">Jump to a question</label><select id="jump"></select><div class="controls"><button type="button" id="finish">Finish answers</button></div></div>
+<div class="controls" id="review-controls" hidden><button type="button" id="back-to-summary">Back to summary</button></div></section>
+<section class="panel" id="done" hidden><h2 id="summary-title" tabindex="-1">All answers complete</h2><p id="ratings-summary"></p><div class="controls"><button type="button" class="primary" id="copy">Copy all answers</button><button type="button" id="start-review">Self-check answers</button><button type="button" id="edit">Edit answers</button><button type="button" id="retry">Retry Partial and Review again</button></div>
+<div id="export-panel" hidden><label class="strong-label" for="export-text">Questions and your answers</label><textarea id="export-text" readonly rows="10"></textarea><div class="controls"><button type="button" id="select-export">Select all text</button></div><p id="copy-status" class="status" role="status"></p></div></section>
+</div>
+</main>
+<script id="questions" type="application/json">[{"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "What role does HTML play in a web page?", "answer": "HTML gives content structure and meaning through elements such as headings, links, lists, and form controls."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "When would you choose an ordered HTML list?", "answer": "Use an ordered list, \u003col>, when sequence matters, such as in a recipe or set of instructions."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "Which HTML attribute sets the destination of a link?", "answer": "The href attribute on an anchor sets the destination, for example href=\"#notes\"."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "What role does CSS play in a web page?", "answer": "CSS controls visual presentation such as color, fonts, spacing, and layout."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "Which box-model property adds space between the content and border?", "answer": "Padding is the space inside the border around the content."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "Which box-model property adds space outside an element’s border?", "answer": "Margin creates space outside the border, for example to separate neighboring cards."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "How would you use the same stylesheet on several pages?", "answer": "Link an external CSS file from each page, for example \u003clink rel=\"stylesheet\" href=\"styles.css\">."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "Which Flexbox property distributes items along the main axis?", "answer": "justify-content distributes flex items along the main axis."}, {"topic": "HTML, CSS, and JavaScript", "source": "webdev1.pptx · Slides 1–8; webdev2.pptx · Slides 1–5; webdev3.pptx · Slides 1–6", "question": "How do you let Flexbox items flow onto additional lines?", "answer": "Set flex-wrap: wrap on the flex container."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "Which input lets a user pick one option from a group?", "answer": "Use radio inputs with the same name so only one choice can be selected."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "What role does JavaScript play in a web page?", "answer": "JavaScript adds behavior, such as handling clicks, validating input, and updating content."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "When would you choose let instead of const?", "answer": "Use let for a binding you want to reassign. Both let and const are block-scoped."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "What is the difference between null and undefined in JavaScript?", "answer": "null represents an explicit absence. undefined often indicates a binding or property without an assigned value."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "Why does 5 === '5' evaluate to false?", "answer": "Strict equality compares value and type without coercion. One operand is a number and the other is a string."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "What does continue do in a loop?", "answer": "It skips the rest of the current iteration and moves to the next iteration."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "What is a function parameter?", "answer": "A parameter is the name in the definition that receives the argument value when the function is called."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "What is the DOM?", "answer": "The DOM is the browser's object representation of the document, which JavaScript can read and change."}, {"topic": "Inputs, JavaScript, and the DOM", "source": "inputs and js.pptx · Slides 1–29", "question": "How can JavaScript change a message’s text using its element ID?", "answer": "Select it with document.getElementById('message'), then assign its textContent, for example el.textContent = 'Saved'."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "What does the backend do when it receives an application request?", "answer": "It runs server-side logic, such as checking access, validating input, reading or writing data, and preparing a response."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "What does a SQLModel class declared with table=True represent?", "answer": "It represents a database table. A model object corresponds to one row, and its fields map to columns."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "What does the database engine do in SQLModel?", "answer": "It manages connections to the database identified by a connection URL."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "Which Session operation adds a new object for insertion?", "answer": "Use session.add(employee) to stage the new object for insertion."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "How can a session fetch an employee by primary key?", "answer": "Use session.get(Employee, 7) to fetch the row with primary key 7."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "How do you update the name of a loaded employee object?", "answer": "Set employee.name to the new value, then commit through the session to save it."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "Which Session operation marks a loaded employee for deletion?", "answer": "Use session.delete(employee) to mark it for deletion."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "Why do you call session.commit() after a database change?", "answer": "It commits the transaction so pending writes such as inserts, updates, or deletes are saved."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "What does a foreign key represent?", "answer": "It links a row to another table, for example an employee department ID referencing a department row."}, {"topic": "Backend and SQLModel", "source": "intro to backend.pptx · Slides 1–22", "question": "How can a SQLModel session execute a raw SQL query?", "answer": "Wrap the SQL with text(), pass it to session.exec(), and read the returned results."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What is an API?", "answer": "An API defines how software components communicate, for example what a client can request and what a server sends back."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What does statelessness mean for a REST API?", "answer": "Each request carries the context needed to process it independently. The server can still store persistent resource data, such as employee records."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What is the purpose of GET?", "answer": "GET retrieves a representation of a resource, such as GET /employees/7."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What is the purpose of POST?", "answer": "POST submits data for processing, commonly to create a resource, such as POST /employees."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What is the purpose of PUT?", "answer": "PUT sends the intended replacement representation of a resource."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What is the purpose of PATCH?", "answer": "PATCH applies a partial change to a resource, such as changing only an employee's email."}, {"topic": "APIs and HTTP methods", "source": "api.pptx · Slides 1–11", "question": "What is the purpose of DELETE?", "answer": "DELETE requests removal of the specified resource."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does the method tell the server in an HTTP request?", "answer": "It identifies the requested operation, such as retrieving a resource with GET."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does the path identify in an HTTP request?", "answer": "It identifies the target on the server. In /employees/7, 7 identifies the requested employee."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does Content-Type describe?", "answer": "It describes the format of the body being sent, for example application/json."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does the Accept header describe?", "answer": "It indicates the response formats the client prefers."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does the Authorization header carry?", "answer": "It carries credentials, such as a bearer token used to authenticate the request."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does a request body carry?", "answer": "It carries input for the server, such as JSON with the fields of an employee to create."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What are the parts of an HTTP response?", "answer": "A response carries a status code, headers, and an optional body containing data or error details."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 200 mean?", "answer": "200 OK means the request succeeded."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 201 mean?", "answer": "201 Created means the request succeeded and created a resource."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 204 mean?", "answer": "204 No Content means the request succeeded and the response has no body."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 400 mean?", "answer": "400 Bad Request means the server considers the request invalid, for example because the input is malformed."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 401 mean?", "answer": "401 Unauthorized means valid authentication credentials are missing or invalid."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 404 mean?", "answer": "404 Not Found means the requested resource could not be found."}, {"topic": "HTTP requests and responses", "source": "api.pptx · Slides 8–13", "question": "What does HTTP 500 mean?", "answer": "500 Internal Server Error means the server encountered an unexpected condition handling the request."}, {"topic": "FastAPI and routing", "source": "api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4", "question": "What does a FastAPI route decorator do?", "answer": "It connects an HTTP method and path to a request handler, for example @app.get('/employees')."}, {"topic": "FastAPI and routing", "source": "api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4", "question": "How does FastAPI get the employee ID from /employees/7?", "answer": "A route pattern such as /employees/{id} captures 7 as the path parameter id."}, {"topic": "FastAPI and routing", "source": "api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4", "question": "What is the role of a typed model parameter in a FastAPI POST handler?", "answer": "FastAPI parses and validates request-body fields into that typed model."}, {"topic": "FastAPI and routing", "source": "api.pptx · Slides 14–19; intro to security.pptx · Slides 1–4", "question": "What is APIRouter used for in FastAPI?", "answer": "It groups related routes, often with a shared path prefix. The main app registers the group with include_router()."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "How does encryption differ from hashing?", "answer": "Encryption is reversible with the right key and protects confidentiality. Hashing produces a one-way digest useful for verification."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "How does a login service verify a password using a stored hash?", "answer": "It uses a password-hashing library to check the submitted password against the stored salted verifier."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "What makes a denial-of-service attack distributed?", "answer": "Traffic comes from many sources and can exhaust service capacity, preventing legitimate users from getting reliable access."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "How does rate limiting protect availability?", "answer": "It caps requests per window, for example by account or IP address, to curb bursts. Traffic from many sources can still overload a service."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "Where does Axios expose the returned data on success?", "answer": "The response payload is available as response.data after awaiting the request."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "What determines a browser origin?", "answer": "The scheme, host, and port determine the origin. Different ports mean different origins."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "What does CORS control?", "answer": "It lets the API indicate which external origins the browser may allow to access its responses. The browser enforces the rule."}, {"topic": "Security and browser requests", "source": "intro to security.pptx · Slides 5–14", "question": "Why might a request succeed in Postman but fail with a CORS error in a browser?", "answer": "Postman is not subject to browser CORS enforcement. A browser requires the API to allow the requesting frontend origin for the relevant cross-origin access."}]</script>
+<script>
+(function () {
+  'use strict';
+
+  const byId = (id) => document.getElementById(id);
+  const items = JSON.parse(byId('questions').textContent);
+  const subject = byId('quiz-app').dataset.subject;
+  const storageKey = 'study-kit.single-focus.v1.' + subject;
+  const labels = {got: 'Got it', partial: 'Partial', review: 'Review again'};
+  const all = items.map((_, index) => index);
+  const grades = new Map();
+  const revealed = new Set();
+  const retryDrafts = new Map();
+  let drafts = items.map(() => '');
+  let mode = 'answer';
+  let queue = all;
+  let position = 0;
+  let lastDraftPosition = 0;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved) && saved.length === items.length &&
+        saved.every((value) => typeof value === 'string')) {
+      drafts = saved;
+    }
+  } catch (error) {
+    // The quiz still works when local file storage is disabled.
+  }
+
+  function firstBlank() {
+    return drafts.findIndex((answer) => !answer.trim());
+  }
+
+  function answeredCount() {
+    return drafts.reduce((total, answer) => total + Number(Boolean(answer.trim())), 0);
+  }
+
+  function updateProgress() {
+    const count = answeredCount();
+    byId('progress').max = items.length;
+    byId('progress').value = count;
+    byId('count').textContent = count + ' of ' + items.length + ' answered';
+  }
+
+  for (const [index, item] of items.entries()) {
+    const chapter = item.topic;
+    let group = byId('jump').lastElementChild;
+    if (!group || group.label !== chapter) {
+      group = document.createElement('optgroup');
+      group.label = chapter;
+      byId('jump').appendChild(group);
+    }
+    group.appendChild(new Option((index + 1) + '. ' + item.question, String(index)));
+  }
+
+  function setMode(nextMode, nextQueue, nextPosition) {
+    mode = nextMode;
+    queue = nextQueue;
+    position = nextPosition;
+  }
+
+  function renderItem(moveFocus) {
+    const index = queue[position];
+    const item = items[index];
+    const answering = mode === 'answer';
+    const retrying = mode === 'retry';
+    const opened = !answering && revealed.has(index);
+    const prefix = answering ? 'Question' : retrying ? 'Retry' : 'Self-check';
+
+    byId('done').hidden = true;
+    byId('item').hidden = false;
+    byId('counter').textContent = prefix + ' ' + (position + 1) + ' / ' + queue.length;
+    byId('topic').textContent = item.topic;
+    byId('question').textContent = item.question;
+    byId('draft-controls').hidden = !answering;
+    byId('review-controls').hidden = answering;
+    byId('entry-label').textContent = retrying ? 'Your retry answer' : 'Your answer';
+    byId('entry').value = retrying ? (retryDrafts.get(index) || '') : drafts[index];
+    byId('entry').readOnly = mode === 'review';
+    byId('item').classList.toggle('side-by-side', opened);
+    byId('answer').hidden = !opened;
+    byId('model').textContent = opened ? item.answer : '';
+    byId('reference').textContent = opened ? item.source : '';
+    byId('reveal').hidden = answering || opened;
+    byId('grades').hidden = !opened;
+    byId('jump').value = String(index);
+    byId('previous').disabled = position === 0;
+    byId('next').textContent = position + 1 < queue.length ? 'Next question'
+      : answering ? 'Finish answers' : 'See summary';
+    byId('message').textContent = '';
+    for (const button of byId('grades').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(grades.get(index) === button.value));
+    }
+    updateProgress();
+    if (moveFocus) byId('question').focus();
+  }
+
+  function showDone() {
+    const missing = firstBlank();
+    if (missing >= 0) {
+      setMode('answer', all, missing);
+      renderItem(true);
+      const count = items.length - answeredCount();
+      byId('message').textContent = 'Finish the ' + count + (count === 1 ? ' remaining answer.' : ' remaining answers.');
+      return;
+    }
+    byId('item').hidden = true;
+    byId('done').hidden = false;
+    byId('export-panel').hidden = true;
+    byId('copy-status').textContent = '';
+    byId('retry').disabled = !all.some((index) => ['partial', 'review'].includes(grades.get(index)));
+    const counts = {got: 0, partial: 0, review: 0};
+    for (const rating of grades.values()) counts[rating] += 1;
+    byId('ratings-summary').textContent = [
+      'Got it ' + counts.got,
+      'Partial ' + counts.partial,
+      'Review again ' + counts.review,
+      'Unrated ' + (items.length - grades.size)
+    ].join(' · ');
+    byId('summary-title').focus();
+  }
+
+  byId('entry').addEventListener('input', (event) => {
+    const index = queue[position];
+    if (mode === 'retry') {
+      retryDrafts.set(index, event.target.value);
+      return;
+    }
+    if (mode !== 'answer') return;
+    drafts[index] = event.target.value;
+    grades.delete(index);
+    revealed.delete(index);
+    byId('message').textContent = '';
+    updateProgress();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(drafts));
+    } catch (error) {
+      // Keep the draft in memory for this session.
+    }
+  });
+
+  byId('jump').addEventListener('change', (event) => {
+    position = Number(event.target.value);
+    renderItem(true);
+  });
+
+  byId('previous').addEventListener('click', () => {
+    position -= 1;
+    renderItem(true);
+  });
+
+  byId('next').addEventListener('click', () => {
+    if (position + 1 < queue.length) {
+      position += 1;
+      renderItem(true);
+    } else {
+      if (mode === 'answer') lastDraftPosition = position;
+      showDone();
+    }
+  });
+
+  byId('finish').addEventListener('click', () => {
+    lastDraftPosition = position;
+    showDone();
+  });
+  byId('back-to-summary').addEventListener('click', showDone);
+
+  byId('edit').addEventListener('click', () => {
+    setMode('answer', all, lastDraftPosition);
+    renderItem(true);
+  });
+
+  byId('start-review').addEventListener('click', () => {
+    const next = all.findIndex((index) => !grades.has(index));
+    setMode('review', all, next >= 0 ? next : 0);
+    renderItem(true);
+  });
+
+  byId('retry').addEventListener('click', () => {
+    const missed = all.filter((index) => ['partial', 'review'].includes(grades.get(index)));
+    retryDrafts.clear();
+    for (const index of missed) revealed.delete(index);
+    setMode('retry', missed, 0);
+    renderItem(true);
+  });
+
+  byId('reveal').addEventListener('click', () => {
+    const index = queue[position];
+    if (mode === 'retry' && !(retryDrafts.get(index) || '').trim()) {
+      byId('message').textContent = 'Write a retry answer first.';
+      byId('entry').focus();
+      return;
+    }
+    revealed.add(index);
+    renderItem(false);
+    byId('model-title').focus();
+  });
+
+  for (const button of byId('grades').querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      grades.set(queue[position], button.value);
+      for (const option of byId('grades').querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+    });
+  }
+
+  function selectExport() {
+    const output = byId('export-text');
+    output.focus();
+    output.select();
+    output.setSelectionRange(0, output.value.length);
+  }
+
+  byId('copy').addEventListener('click', async () => {
+    byId('export-text').value = subject + ' quiz answers\n\n' + items.map((item, index) =>
+      (index + 1) + '. Question: ' + item.question + '\nAnswer: ' + drafts[index].trim()
+    ).join('\n\n');
+    byId('export-panel').hidden = false;
+    selectExport();
+    let copied = false;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(byId('export-text').value);
+        copied = true;
+      } else {
+        copied = document.execCommand('copy');
+      }
+    } catch (error) {
+      try {
+        copied = document.execCommand('copy');
+      } catch (fallbackError) {
+        copied = false;
+      }
+    }
+
+    byId('copy-status').textContent = copied
+      ? 'Copied. Paste your answers into chat.'
+      : 'Copy the selected text using your browser or keyboard.';
+  });
+
+  byId('select-export').addEventListener('click', selectExport);
+
+  position = Math.max(0, firstBlank());
+  renderItem(false);
+  byId('quiz-app').hidden = false;
+  byId('offline-quiz').hidden = true;
+}());
+</script>
+</body>
+</html>
